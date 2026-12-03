@@ -384,13 +384,14 @@
       position: absolute; inset: 0; z-index: 260; pointer-events: auto;
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
-      background: #0b1220;
+      background: #0b1220 center/cover no-repeat;
       overflow: hidden;
     }
     .safari-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; z-index: 0; pointer-events: none;
       transform: translateZ(0); backface-visibility: hidden;
+      background: transparent;
     }
     .safari-card {
       position: relative; z-index: 1;
@@ -417,11 +418,12 @@
     }
     #ad-gate { position: absolute; inset: 0; z-index: 300; }
     #ad-gate:empty { display: none; }
-    .ad-frame { position: absolute; inset: 0; overflow: hidden; background: #12080c; }
+    .ad-frame { position: absolute; inset: 0; overflow: hidden; background: #12080c center 20%/cover no-repeat; }
     .ad-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center 20%; z-index: 0; pointer-events: none;
       transform: translateZ(0); backface-visibility: hidden;
+      background: transparent;
     }
     .ad-copy {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: #fff;
@@ -559,8 +561,10 @@
   window.__vionaiHideBoot = function (msg) {
     var el = document.getElementById('vionai-boot');
     if (!el) return;
-    if (msg) { el.classList.add('err'); el.querySelector('span').textContent = String(msg); return; }
+    if (msg) { el.classList.add('err'); var s = el.querySelector('span'); if (s) s.textContent = String(msg); return; }
     el.classList.add('hide');
+    el.style.display = 'none';
+    try { el.remove(); } catch (_) {}
   };
   window.addEventListener('error', function (e) {
     try { window.__vionaiHideBoot('Page failed to start. Please reopen in Safari, or re-upload the full folder.'); } catch (_) {}
@@ -4477,15 +4481,63 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     let entryPhase = 'safari';
     let adTick = 0;
     let adLocked = false;
-    const VIONAI_MEDIA = Object.assign({
-      safariVideo: 'safari-date.mp4?v=2',
-      safariPoster: 'safari-date.jpg?v=2',
-      adVideo: 'ad-date.mp4?v=2',
-      adPoster: 'ad-date.jpg?v=2'
-    }, window.VIONAI_MEDIA || {});
+    const VIONAI_MEDIA_CDN = {
+      safariVideo: 'https://anniewandi26-dev.github.io/vionai/safari-date.mp4',
+      safariPoster: 'https://anniewandi26-dev.github.io/vionai/safari-date.jpg',
+      adVideo: 'https://anniewandi26-dev.github.io/vionai/ad-date.mp4',
+      adPoster: 'https://anniewandi26-dev.github.io/vionai/ad-date.jpg'
+    };
+    const VIONAI_MEDIA = Object.assign({}, VIONAI_MEDIA_CDN, window.VIONAI_MEDIA || {});
+
+    const VIONAI_MEDIA_FALLBACKS = {
+      safariVideo: [
+        VIONAI_MEDIA_CDN.safariVideo,
+        'video/video-1.mp4', './video/video-1.mp4',
+        'safari-date.mp4', 'safari-date.mp4?v=2'
+      ],
+      adVideo: [
+        VIONAI_MEDIA_CDN.adVideo,
+        'video/video-2.mp4', './video/video-2.mp4',
+        'ad-date.mp4', 'ad-date.mp4?v=2'
+      ],
+      safariPoster: [
+        VIONAI_MEDIA_CDN.safariPoster,
+        'img/image-1.jpg', './img/image-1.jpg',
+        'safari-date.jpg', 'safari-date.jpg?v=2'
+      ],
+      adPoster: [
+        VIONAI_MEDIA_CDN.adPoster,
+        'img/image-2.jpg', './img/image-2.jpg',
+        'ad-date.jpg', 'ad-date.jpg?v=2'
+      ]
+    };
 
     function adPack() {
       return AD_TEXT[state.lang] || AD_TEXT.en;
+    }
+
+    function mediaCandidates(kind) {
+      const primary = VIONAI_MEDIA && VIONAI_MEDIA[kind];
+      const list = [];
+      if (primary) list.push(primary);
+      (VIONAI_MEDIA_FALLBACKS[kind] || []).forEach((item) => {
+        if (item && list.indexOf(item) < 0) list.push(item);
+      });
+      return list;
+    }
+
+    function mediaToPlayableUrl(src) {
+      if (!src || String(src).indexOf('data:') !== 0) return src;
+      try {
+        const parts = String(src).split(',');
+        const mime = ((parts[0].match(/data:([^;]+)/) || [])[1]) || 'application/octet-stream';
+        const bin = atob(parts[1] || '');
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: mime }));
+      } catch (_) {
+        return src;
+      }
     }
 
     function clearGateHost(host) {
@@ -4493,6 +4545,9 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       host.querySelectorAll('video').forEach((vid) => {
         try {
           vid.pause();
+          if (vid.dataset.blobUrl) {
+            try { URL.revokeObjectURL(vid.dataset.blobUrl); } catch (_) {}
+          }
           vid.removeAttribute('src');
           vid.load();
         } catch (_) {}
@@ -4501,19 +4556,87 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       delete host.dataset.ready;
     }
 
-    function armGateVideo(vid) {
-      if (!vid) return;
-      vid.muted = true;
-      vid.defaultMuted = true;
-      vid.playsInline = true;
-      vid.setAttribute('playsinline', '');
-      vid.setAttribute('webkit-playsinline', '');
-      const kick = () => { vid.play().catch(() => {}); };
-      if (vid.readyState >= 2) kick();
-      else {
-        vid.addEventListener('loadeddata', kick, { once: true });
-        vid.addEventListener('canplay', kick, { once: true });
+    function paintPosterFallback(box, posterSrc) {
+      if (!box || !posterSrc) return;
+      if (String(posterSrc).indexOf('data:') === 0 || /\.(jpg|jpeg|png|webp)(\?|$)/i.test(posterSrc)) {
+        box.style.backgroundImage = 'url("' + String(posterSrc).replace(/"/g, '\\"') + '")';
       }
+    }
+
+    function forceVideoSrc(vid, src) {
+      // Host packers often lock the first video.src assignment; clear that lock.
+      try { delete vid.__packedMediaQueued; } catch (_) { try { vid.__packedMediaQueued = 0; } catch (_) {} }
+      try { vid.__packedMediaUrl = src; } catch (_) {}
+      try {
+        const proto = HTMLVideoElement.prototype;
+        const desc = Object.getOwnPropertyDescriptor(proto, 'src');
+        if (desc && desc.set && desc.set.toString().indexOf('__packedMedia') >= 0) {
+          // fall through to assign after unlock
+        }
+      } catch (_) {}
+      try { vid.removeAttribute('src'); } catch (_) {}
+      vid.src = src;
+      try { vid.setAttribute('src', src); } catch (_) {}
+    }
+
+    function armGateVideo(vid, kind) {
+      if (!vid) return;
+      let current = vid;
+      const box = current.parentElement;
+      const posters = mediaCandidates(kind === 'adVideo' ? 'adPoster' : 'safariPoster');
+      if (posters[0]) paintPosterFallback(box, posters[0]);
+      const candidates = mediaCandidates(kind || 'safariVideo');
+      let idx = 0;
+      const prepare = (src) => {
+        const playable = mediaToPlayableUrl(src);
+        if (playable && playable !== src && String(src).indexOf('data:') === 0) {
+          current.dataset.blobUrl = playable;
+          return playable;
+        }
+        return playable || src;
+      };
+      const wire = (node) => {
+        node.muted = true;
+        node.defaultMuted = true;
+        node.autoplay = true;
+        node.loop = true;
+        node.playsInline = true;
+        node.setAttribute('muted', '');
+        node.setAttribute('autoplay', '');
+        node.setAttribute('loop', '');
+        node.setAttribute('playsinline', '');
+        node.setAttribute('webkit-playsinline', '');
+        node.setAttribute('x5-playsinline', '');
+        if (posters[0]) node.setAttribute('poster', posters[0]);
+        const kick = () => { const p = node.play(); if (p && p.catch) p.catch(() => {}); };
+        node.onerror = () => { tryNext(); };
+        node.addEventListener('loadeddata', kick);
+        node.addEventListener('canplay', kick);
+        return kick;
+      };
+      const tryNext = () => {
+        if (idx >= candidates.length) return;
+        const raw = candidates[idx++];
+        // Replace the node on retries so host src-locks cannot block fallbacks.
+        if (idx > 1 && current && current.parentNode) {
+          const neu = current.cloneNode(false);
+          neu.removeAttribute('src');
+          current.parentNode.replaceChild(neu, current);
+          current = neu;
+        }
+        try {
+          current.pause();
+          if (current.dataset.blobUrl) {
+            try { URL.revokeObjectURL(current.dataset.blobUrl); } catch (_) {}
+            delete current.dataset.blobUrl;
+          }
+        } catch (_) {}
+        const kick = wire(current);
+        forceVideoSrc(current, prepare(raw));
+        try { current.load(); } catch (_) {}
+        kick();
+      };
+      tryNext();
     }
 
     function renderAd() {
@@ -4530,14 +4653,14 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       const frame = host.querySelector('.ad-frame');
       if (!frame) {
         host.innerHTML = `<div class="ad-frame">
-        <video class="ad-video" src="${esc(VIONAI_MEDIA.adVideo)}" poster="${esc(VIONAI_MEDIA.adPoster)}" muted loop playsinline webkit-playsinline preload="metadata"></video>
+        <video class="ad-video" muted loop playsinline webkit-playsinline preload="auto"></video>
         <button type="button" id="ad-enter" data-action="ad-enter" class="ad-enter">${esc(pack.button)}</button>
         <div class="ad-copy">
           <p class="ad-kicker">Vionai</p>
           <p class="ad-title">${esc(pack.title)}</p>
         </div>
       </div>`;
-        armGateVideo(host.querySelector('video'));
+        armGateVideo(host.querySelector('video'), 'adVideo');
       } else if (!adLocked) {
         const btn = host.querySelector('#ad-enter');
         if (btn) btn.textContent = pack.button;
@@ -4586,7 +4709,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       const frame = host.querySelector('.safari-bg');
       if (!frame) {
         host.innerHTML = `<div class="safari-bg">
-        <video class="safari-video" src="${esc(VIONAI_MEDIA.safariVideo)}" poster="${esc(VIONAI_MEDIA.safariPoster)}" muted loop playsinline webkit-playsinline preload="metadata"></video>
+        <video class="safari-video" muted loop playsinline webkit-playsinline preload="auto"></video>
         <section class="safari-card" role="dialog" aria-modal="true" aria-label="Safari">
           <p class="safari-kicker">Safari</p>
           <p class="safari-lead">${esc(pack.lead)}</p>
@@ -4594,7 +4717,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
           <button type="button" data-action="open-safari" class="safari-open">${esc(pack.button)}</button>
         </section>
       </div>`;
-        armGateVideo(host.querySelector('video'));
+        armGateVideo(host.querySelector('video'), 'safariVideo');
       } else if (host.dataset.ready !== stamp) {
         const lead = host.querySelector('.safari-lead');
         const note = host.querySelector('.safari-note');
@@ -5517,6 +5640,16 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     renderSafari();
     renderAd();
     preferSafari();
+    setTimeout(function () {
+      try {
+        document.querySelectorAll('.safari-video').forEach(function (vid) {
+          armGateVideo(vid, 'safariVideo');
+        });
+        document.querySelectorAll('.ad-video').forEach(function (vid) {
+          armGateVideo(vid, 'adVideo');
+        });
+      } catch (_e) {}
+    }, 300);
     applyDictionaries();
     let langPasses = 0;
     const finishLangs = () => {
