@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Vionai 交友最新 · 请上传【整个文件夹】不要只传一个HTML · 不要用会拆脚本的建站工具 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -539,8 +540,32 @@
   <script>
     try { if (localStorage.getItem('vionai-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
+  <style id="vionai-bootcss">
+    html,body{min-height:100%;background:#FFF1F2}
+    #vionai-boot{
+      position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+      padding:24px;background:linear-gradient(180deg,#FFF1F2,#FFF8F7);
+      color:#1C1917;font-family:"Plus Jakarta Sans",Segoe UI,sans-serif;text-align:center;
+    }
+    #vionai-boot strong{display:block;font-size:28px;letter-spacing:-.04em;margin-bottom:8px}
+    #vionai-boot span{display:block;font-size:14px;color:#78716C;line-height:1.5}
+    #vionai-boot.err span{color:#BE123C}
+    #vionai-boot.hide{display:none}
+  </style>
 </head>
 <body class="font-sans text-ink antialiased">
+  <div id="vionai-boot" role="status"><strong>Vionai</strong><span>Loading…</span></div>
+  <script>
+  window.__vionaiHideBoot = function (msg) {
+    var el = document.getElementById('vionai-boot');
+    if (!el) return;
+    if (msg) { el.classList.add('err'); el.querySelector('span').textContent = String(msg); return; }
+    el.classList.add('hide');
+  };
+  window.addEventListener('error', function (e) {
+    try { window.__vionaiHideBoot('Page failed to start. Please reopen in Safari, or re-upload the full folder.'); } catch (_) {}
+  });
+  </script>
   <div id="app" class="relative w-full max-w-[430px] bg-mist flex flex-col mx-auto" role="application" aria-label="Vionai">
     <div class="flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -5485,6 +5510,9 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     setInterval(() => { ensureShownPhotos(); }, 1200);
 
     if (isAppleSafari()) entryPhase = 'ad';
+    try {
+      if (typeof window.__vionaiHideBoot === 'function') window.__vionaiHideBoot();
+    } catch (_boot) {}
     playIntro();
     renderSafari();
     renderAd();
