@@ -12,6 +12,8 @@
   <meta property="og:description" content="Vionai is a mobile-first guide to a calm, global social app: Discover, Encounters, Likes, Chats, safety, and membership.">
   <meta property="og:url" content="">
   <title>Vionai</title>
+  <link rel="preload" as="image" href="safari-date.jpg?v=2">
+  <link rel="preload" as="image" href="ad-date.jpg?v=2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230F766E'/%3E%3Cstop offset='1' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 17.5c0-3 2.2-5.5 6-5.5s6 2.5 6 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12.2' cy='13' r='1.2' fill='white'/%3E%3Ccircle cx='19.8' cy='13' r='1.2' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -382,6 +384,7 @@
     .safari-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; z-index: 0; pointer-events: none;
+      transform: translateZ(0); backface-visibility: hidden;
     }
     .safari-card {
       position: relative; z-index: 1;
@@ -412,6 +415,7 @@
     .ad-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center 20%; z-index: 0; pointer-events: none;
+      transform: translateZ(0); backface-visibility: hidden;
     }
     .ad-copy {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: #fff;
@@ -4448,30 +4452,63 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       return AD_TEXT[state.lang] || AD_TEXT.en;
     }
 
+    function clearGateHost(host) {
+      if (!host) return;
+      host.querySelectorAll('video').forEach((vid) => {
+        try {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        } catch (_) {}
+      });
+      host.innerHTML = '';
+      delete host.dataset.ready;
+    }
+
+    function armGateVideo(vid) {
+      if (!vid) return;
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.playsInline = true;
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      const kick = () => { vid.play().catch(() => {}); };
+      if (vid.readyState >= 2) kick();
+      else {
+        vid.addEventListener('loadeddata', kick, { once: true });
+        vid.addEventListener('canplay', kick, { once: true });
+      }
+    }
+
     function renderAd() {
       const host = document.getElementById('ad-gate');
       if (!host) return;
       if (entryPhase !== 'ad') {
         if (adTick) { clearInterval(adTick); adTick = 0; }
         adLocked = false;
-        host.innerHTML = '';
+        clearGateHost(host);
         return;
       }
-      if (adLocked) return;
       const pack = adPack();
       const stamp = state.lang || 'en';
-      if (host.dataset.ready === stamp) return;
-      host.dataset.ready = stamp;
-      host.innerHTML = `<div class="ad-frame">
-        <video class="ad-video" src="ad-date.mp4" autoplay muted loop playsinline></video>
+      const frame = host.querySelector('.ad-frame');
+      if (!frame) {
+        host.innerHTML = `<div class="ad-frame">
+        <video class="ad-video" src="ad-date.mp4?v=2" poster="ad-date.jpg?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
         <button type="button" id="ad-enter" data-action="ad-enter" class="ad-enter">${esc(pack.button)}</button>
         <div class="ad-copy">
           <p class="ad-kicker">Vionai</p>
           <p class="ad-title">${esc(pack.title)}</p>
         </div>
       </div>`;
-      const vid = host.querySelector('video');
-      if (vid) vid.play().catch(() => {});
+        armGateVideo(host.querySelector('video'));
+      } else if (!adLocked) {
+        const btn = host.querySelector('#ad-enter');
+        if (btn) btn.textContent = pack.button;
+        const title = host.querySelector('.ad-title');
+        if (title) title.textContent = pack.title;
+      }
+      host.dataset.ready = stamp;
     }
 
     function startAdWait() {
@@ -4504,10 +4541,16 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     function renderSafari() {
       const host = document.getElementById('safari-gate');
       if (!host) return;
-      if (entryPhase !== 'safari' || isAppleSafari()) { host.innerHTML = ''; return; }
+      if (entryPhase !== 'safari' || isAppleSafari()) {
+        clearGateHost(host);
+        return;
+      }
       const pack = safariPack();
-      host.innerHTML = `<div class="safari-bg">
-        <video class="safari-video" src="safari-date.mp4" autoplay muted loop playsinline></video>
+      const stamp = state.lang || 'en';
+      const frame = host.querySelector('.safari-bg');
+      if (!frame) {
+        host.innerHTML = `<div class="safari-bg">
+        <video class="safari-video" src="safari-date.mp4?v=2" poster="safari-date.jpg?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
         <section class="safari-card" role="dialog" aria-modal="true" aria-label="Safari">
           <p class="safari-kicker">Safari</p>
           <p class="safari-lead">${esc(pack.lead)}</p>
@@ -4515,6 +4558,16 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
           <button type="button" data-action="open-safari" class="safari-open">${esc(pack.button)}</button>
         </section>
       </div>`;
+        armGateVideo(host.querySelector('video'));
+      } else if (host.dataset.ready !== stamp) {
+        const lead = host.querySelector('.safari-lead');
+        const note = host.querySelector('.safari-note');
+        const btn = host.querySelector('[data-action="open-safari"]');
+        if (lead) lead.textContent = pack.lead;
+        if (note) note.textContent = pack.note;
+        if (btn) btn.textContent = pack.button;
+      }
+      host.dataset.ready = stamp;
     }
 
     let safariJumped = false;
