@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F0FDFA">
+  <meta name="theme-color" content="#FFF1F2">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Vionai is a mobile-first guide to a calm, global social app: Discover, Encounters, Likes, Chats, safety, and membership.">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
   <title>Vionai</title>
   <link rel="preload" as="image" href="safari-date.jpg?v=2">
   <link rel="preload" as="image" href="ad-date.jpg?v=2">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230F766E'/%3E%3Cstop offset='1' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 17.5c0-3 2.2-5.5 6-5.5s6 2.5 6 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12.2' cy='13' r='1.2' fill='white'/%3E%3Ccircle cx='19.8' cy='13' r='1.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23E11D48'/%3E%3Cstop offset='1' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 17.5c0-3 2.2-5.5 6-5.5s6 2.5 6 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12.2' cy='13' r='1.2' fill='white'/%3E%3Ccircle cx='19.8' cy='13' r='1.2' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -23,10 +23,12 @@
       theme: {
         extend: {
           colors: {
-            ink: '#0F172A',
-            mist: '#F8FAFC',
-            line: '#E2E8F0',
-            mute: '#64748B'
+            ink: '#1C1917',
+            mist: '#FFF8F7',
+            line: '#F0E4E6',
+            mute: '#78716C',
+            brand: '#E11D48',
+            blush: '#FFF1F2'
           },
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'Segoe UI', 'Nirmala UI', 'Leelawadee UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans', 'Yu Gothic UI', 'Malgun Gothic', 'sans-serif']
@@ -48,8 +50,8 @@
       display: grid;
       place-items: center;
       background:
-        radial-gradient(820px 420px at 50% -8%, rgba(15, 118, 110, 0.18), transparent 62%),
-        #E5F4F1;
+        radial-gradient(820px 420px at 50% -8%, rgba(225, 29, 72, 0.10), transparent 62%),
+        #FFF7F5;
     }
     #app { width: min(430px, 100%); height: 100dvh; }
     @media (min-width: 480px) {
@@ -64,30 +66,30 @@
     #main { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .grad { background: linear-gradient(135deg, #0F766E 0%, #0D9488 48%, #F59E0B 100%); }
+    .grad { background: linear-gradient(135deg, #BE123C 0%, #E11D48 42%, #FB7185 72%, #F59E0B 100%); }
     .grad-text {
-      background: linear-gradient(135deg, #0F766E, #F59E0B);
+      background: linear-gradient(135deg, #E11D48, #F59E0B);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    #app { background: linear-gradient(180deg, #F0FDFA 0%, #F8FAFC 240px); }
+    #app { background: linear-gradient(180deg, #FFF1F2 0%, #FFF8F7 180px, #F8FAFC 320px); }
     #top, #main, #tabbar { position: relative; z-index: 1; }
     .flow {
       position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
       opacity: 0; transition: opacity .4s ease;
-      background: linear-gradient(125deg, #ccfbf1 0%, #a5f3fc 28%, #99f6e4 52%, #fef3c7 76%, #a7f3d0 100%);
+      background: linear-gradient(125deg, #fff1f2 0%, #ffe4e6 28%, #fecdd3 52%, #fff7ed 76%, #ffe4e6 100%);
       background-size: 340% 340%;
       animation: flowShift 9s ease-in-out infinite;
     }
-    #app.is-home .flow { opacity: 1; }
+    #app.is-home .flow { opacity: .72; }
     .flow i {
       position: absolute; display: block; border-radius: 45%;
-      filter: blur(28px); opacity: .85; will-change: transform;
+      filter: blur(34px); opacity: .42; will-change: transform;
     }
-    .f1 { width: 78%; height: 52%; left: -28%; top: -12%; background: #0d9488; animation: sweep 7s linear infinite alternate; }
-    .f2 { width: 86%; height: 58%; left: -18%; top: 28%; background: #f59e0b; animation: sweep 9s linear infinite alternate-reverse; }
-    .f3 { width: 74%; height: 48%; left: -10%; top: 58%; background: #0891b2; animation: sweep 8s linear infinite alternate; }
+    .f1 { width: 78%; height: 52%; left: -28%; top: -12%; background: #fb7185; animation: sweep 7s linear infinite alternate; }
+    .f2 { width: 86%; height: 58%; left: -18%; top: 28%; background: #fbbf24; animation: sweep 9s linear infinite alternate-reverse; }
+    .f3 { width: 74%; height: 48%; left: -10%; top: 58%; background: #fda4af; animation: sweep 8s linear infinite alternate; }
     @keyframes flowShift {
       0% { background-position: 0% 40%; }
       50% { background-position: 100% 60%; }
@@ -109,9 +111,9 @@
     .profile-hero {
       background:
         radial-gradient(180px 120px at 108% -10%, rgba(255,255,255,.5), transparent 60%),
-        radial-gradient(220px 160px at -12% 120%, rgba(15,118,110,.72), transparent 58%),
+        radial-gradient(220px 160px at -12% 120%, rgba(225,29,72,.72), transparent 58%),
         radial-gradient(160px 140px at 78% 88%, rgba(245,158,11,.45), transparent 62%),
-        linear-gradient(128deg, #134E4A 0%, #0D9488 42%, #14B8A6 78%, #FBBF24 140%);
+        linear-gradient(128deg, #9F1239 0%, #E11D48 42%, #FB7185 78%, #FBBF24 140%);
     }
     .profile-hero > * { position: relative; z-index: 1; }
     .profile-hero::before,
@@ -130,41 +132,41 @@
     .card-lilac, .card-rose, .card-sand { position: relative; overflow: hidden; }
     .card-lilac {
       background:
-        radial-gradient(180px 120px at 100% 0%, rgba(13,148,136,.38), transparent 68%),
-        radial-gradient(160px 120px at 0% 100%, rgba(15,118,110,.22), transparent 70%),
-        linear-gradient(160deg, #CCFBF1 0%, #E0F2FE 48%, #ECFDF5 100%);
+        radial-gradient(180px 120px at 100% 0%, rgba(251,113,133,.38), transparent 68%),
+        radial-gradient(160px 120px at 0% 100%, rgba(225,29,72,.18), transparent 70%),
+        linear-gradient(160deg, #FFE4E6 0%, #FFF1F2 48%, #FFF7ED 100%);
     }
     .card-rose {
       background:
         radial-gradient(190px 130px at 100% 0%, rgba(245,158,11,.42), transparent 68%),
-        radial-gradient(150px 110px at 0% 100%, rgba(253,186,116,.34), transparent 70%),
-        linear-gradient(165deg, #FEF3C7 0%, #FFFBEB 46%, #FFEDD5 100%);
+        radial-gradient(150px 110px at 0% 100%, rgba(251,113,133,.28), transparent 70%),
+        linear-gradient(165deg, #FEF3C7 0%, #FFF1F2 46%, #FFE4E6 100%);
     }
     .card-sand {
       background:
         radial-gradient(180px 120px at 0% 0%, rgba(251,191,36,.42), transparent 68%),
-        radial-gradient(160px 120px at 100% 100%, rgba(13,148,136,.2), transparent 70%),
-        linear-gradient(160deg, #FFEDD5 0%, #FEF3C7 42%, #E0F2FE 100%);
+        radial-gradient(160px 120px at 100% 100%, rgba(244,63,94,.16), transparent 70%),
+        linear-gradient(160deg, #FFEDD5 0%, #FEF3C7 42%, #FFE4E6 100%);
     }
     html[data-theme="dark"] .card-lilac {
       background:
-        radial-gradient(220px 150px at 100% 0%, rgba(45,212,191,.7), transparent 62%),
-        radial-gradient(180px 140px at 0% 110%, rgba(8,145,178,.55), transparent 64%),
-        linear-gradient(155deg, #0F766E 0%, #134E4A 58%, #042F2E 100%);
-      border-color: rgba(153,246,228,.35);
+        radial-gradient(220px 150px at 100% 0%, rgba(251,113,133,.55), transparent 62%),
+        radial-gradient(180px 140px at 0% 110%, rgba(190,24,93,.45), transparent 64%),
+        linear-gradient(155deg, #9F1239 0%, #4C0519 58%, #1C1917 100%);
+      border-color: rgba(253,164,175,.35);
     }
     html[data-theme="dark"] .card-rose {
       background:
         radial-gradient(220px 150px at 100% 0%, rgba(245,158,11,.62), transparent 62%),
-        radial-gradient(170px 130px at 0% 110%, rgba(251,146,60,.4), transparent 64%),
-        linear-gradient(155deg, #B45309 0%, #78350F 62%, #1C1917 100%);
+        radial-gradient(170px 130px at 0% 110%, rgba(251,113,133,.35), transparent 64%),
+        linear-gradient(155deg, #B45309 0%, #7F1D1D 62%, #1C1917 100%);
       border-color: rgba(253,230,138,.32);
     }
     html[data-theme="dark"] .card-sand {
       background:
         radial-gradient(210px 140px at 0% 0%, rgba(251,191,36,.55), transparent 62%),
-        radial-gradient(180px 140px at 100% 110%, rgba(45,212,191,.4), transparent 64%),
-        linear-gradient(155deg, #9A3412 0%, #431407 58%, #1C1917 100%);
+        radial-gradient(180px 140px at 100% 110%, rgba(244,63,94,.35), transparent 64%),
+        linear-gradient(155deg, #9A3412 0%, #7F1D1D 58%, #1C1917 100%);
       border-color: rgba(254,215,170,.32);
     }
     .o2 { width: 34%; height: 28%; right: -8%; bottom: 22%; background: rgba(255,255,255,.16); }
@@ -176,15 +178,15 @@
       position: absolute; inset: auto 0 0 0; padding: 64px 14px 14px; color: #fff;
       background: linear-gradient(to top, rgba(15,23,42,.82), rgba(15,23,42,.05) 72%, transparent);
     }
-    .ring { background: linear-gradient(135deg, #0F766E, #F59E0B); padding: 2px; }
+    .ring { background: linear-gradient(135deg, #E11D48, #F59E0B); padding: 2px; }
     .near-swap .ring img, .grid-swap img { animation: photoIn .8s ease; }
     @keyframes photoIn { from { opacity: 0; } to { opacity: 1; } }
-    .like-glow { box-shadow: 0 10px 26px rgba(245, 158, 11, .28); }
+    .like-glow { box-shadow: 0 10px 26px rgba(225, 29, 72, .30); }
     .switch {
       width: 48px; height: 28px; border-radius: 999px; background: #CBD5E1;
       position: relative; transition: background .2s ease; flex: none;
     }
-    .switch[aria-checked="true"] { background: linear-gradient(135deg, #0F766E, #F59E0B); }
+    .switch[aria-checked="true"] { background: linear-gradient(135deg, #E11D48, #F59E0B); }
     .switch i {
       position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 999px;
       background: white; box-shadow: 0 1px 4px rgba(15,23,42,.2); transition: transform .2s ease;
@@ -261,7 +263,7 @@
     [class~="text-white/80"] { color:rgba(255,255,255,.8); }
     [class~="text-white/85"] { color:rgba(255,255,255,.85); }
     [class~="text-white/90"] { color:rgba(255,255,255,.9); }
-    [class~="text-[#0F766E]"] { color:#0F766E; }
+    [class~="text-brand"], [class~="text-[#E11D48]"] { color:#E11D48; }
     [class~="w-3.5"] { width:.875rem; }
     [class~="h-3.5"] { height:.875rem; }
     [class~="w-4"] { width:1rem; }
@@ -343,7 +345,7 @@
       font-weight: 800; letter-spacing: .12em; font-size: 22px; opacity: 0;
       border: 3px solid currentColor; pointer-events: none;
     }
-    .stamp.like { left: 20px; color: #F59E0B; transform: rotate(-12deg); }
+    .stamp.like { left: 20px; color: #E11D48; transform: rotate(-12deg); }
     .stamp.pass { right: 20px; color: #E2E8F0; transform: rotate(12deg); }
     .sheet, .drawer-bg { position: absolute; inset: 0; z-index: 40; }
     .drawer-bg { z-index: 45; background: rgba(15, 23, 42, .38); }
@@ -399,7 +401,7 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, .22);
       animation: rise .28s cubic-bezier(.2,.8,.2,1);
     }
-    .safari-kicker { color: #0F766E; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+    .safari-kicker { color: #E11D48; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
     .safari-lead { margin-top: 6px; color: #0F172A; font-size: 14px; font-weight: 700; line-height: 1.4; }
     .safari-note { margin-top: 6px; color: #334155; font-size: 12px; font-weight: 500; line-height: 1.45; }
     .safari-open {
@@ -407,7 +409,7 @@
       margin-top: 12px; width: 100%; height: 40px; border: 0; border-radius: 999px;
       color: #fff; font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
       text-decoration: none;
-      background: linear-gradient(90deg, #0F766E, #F59E0B);
+      background: linear-gradient(90deg, #E11D48, #F59E0B);
     }
     #ad-gate { position: absolute; inset: 0; z-index: 300; }
     #ad-gate:empty { display: none; }
@@ -429,7 +431,7 @@
     }
     .ad-kicker::after {
       content: ""; display: block; width: 46px; height: 3px; margin-top: 12px; border-radius: 999px;
-      background: linear-gradient(90deg, #FF2D55, #FFD60A);
+      background: linear-gradient(90deg, #E11D48, #F59E0B);
     }
     .ad-title {
       margin: 12px 0 0; max-width: 14em; font-size: 18px; font-weight: 600; line-height: 1.35;
@@ -439,7 +441,7 @@
       position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
       width: min(72%, 260px); height: 56px; border-radius: 999px; cursor: pointer;
       color: #fff; font-size: 18px; font-weight: 800; font-family: inherit; letter-spacing: .04em;
-      background: linear-gradient(135deg, rgba(255,45,85,.4), rgba(255,106,0,.34) 55%, rgba(255,214,10,.32));
+      background: linear-gradient(135deg, rgba(225,29,72,.42), rgba(244,63,94,.34) 55%, rgba(245,158,11,.30));
       -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
       border: 1px solid rgba(255,255,255,.66);
       box-shadow: 0 12px 28px rgba(0,0,0,.28);
@@ -467,7 +469,7 @@
       position: absolute; inset: 0; z-index: 2;
       display: flex; align-items: center; justify-content: center;
       padding: 32px; text-align: center;
-      background: linear-gradient(165deg, #115E59 0%, #0D9488 48%, #14B8A6 100%);
+      background: linear-gradient(165deg, #9F1239 0%, #E11D48 48%, #FB7185 100%);
       color: #fff; font-weight: 700; font-size: 42px; line-height: 1.2;
       transition: opacity .3s ease;
     }
@@ -478,20 +480,20 @@
       color: white;
     }
     button:focus-visible, a:focus-visible, input:focus-visible {
-      outline: 2px solid #0F766E; outline-offset: 2px;
+      outline: 2px solid #E11D48; outline-offset: 2px;
     }
-    input[type="range"] { accent-color: #0F766E; width: 100%; }
+    input[type="range"] { accent-color: #E11D48; width: 100%; }
     @media (prefers-reduced-motion: reduce) {
       .drawer, .panel, .toast, .ecard, .flow, .flow i, .near-swap img, .grid-swap img, .ad-enter { transition: none !important; animation: none !important; }
     }
     html[data-theme="dark"] body {
       background:
-        radial-gradient(820px 420px at 50% -8%, rgba(15, 118, 110, 0.28), transparent 62%),
-        #070B14;
+        radial-gradient(820px 420px at 50% -8%, rgba(225, 29, 72, 0.22), transparent 62%),
+        #14090C;
       color: #E5E7EB;
     }
     html[data-theme="dark"] .flow {
-      background: linear-gradient(125deg, #042f2e 0%, #115e59 30%, #0f766e 58%, #134e4a 100%);
+      background: linear-gradient(125deg, #4C0519 0%, #9F1239 30%, #E11D48 58%, #7F1D1D 100%);
       background-size: 340% 340%;
     }
     html[data-theme="dark"] .flow i { opacity: .78; }
@@ -1878,236 +1880,236 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       { id: 'emma', name: 'Emma Walsh', age: 31, gender: 'f', km: 4, rank: 1, verified: true, city: 'London', a: '#7C2D12', b: '#FDBA74', tags: ['cities', 'books'] },
       { id: 'alina', name: 'Alina Volkova', age: 24, gender: 'f', km: 18, rank: 2, verified: true, city: 'Moscow', a: '#9F1239', b: '#FECDD3', tags: ['houses', 'cities'] },
       { id: 'olena', name: 'Olena Kovalenko', age: 26, gender: 'f', km: 37, rank: 3, verified: true, city: 'Kyiv', a: '#9A3412', b: '#FDBA74', tags: ['books', 'cities'] },
-      { id: 'darya', name: 'Darya Lis', age: 28, gender: 'f', km: 7, rank: 4, verified: true, city: 'Minsk', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'books'] },
-      { id: 'claire', name: 'Claire Dubois', age: 28, gender: 'f', km: 26, rank: 5, verified: true, city: 'Paris', a: '#1E1B4B', b: '#A78BFA', tags: ['books', 'cities'] },
+      { id: 'darya', name: 'Darya Lis', age: 28, gender: 'f', km: 7, rank: 4, verified: true, city: 'Minsk', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'books'] },
+      { id: 'claire', name: 'Claire Dubois', age: 28, gender: 'f', km: 26, rank: 5, verified: true, city: 'Paris', a: '#9F1239', b: '#FB7185', tags: ['books', 'cities'] },
       { id: 'ayna', name: 'Ayna Berdiyeva', age: 25, gender: 'f', km: 44, rank: 6, verified: true, city: 'Ashgabat', a: '#B45309', b: '#FDE68A', tags: ['walks', 'cities'] },
-      { id: 'madina', name: 'Madina Rahimova', age: 27, gender: 'f', km: 15, rank: 7, verified: true, city: 'Dushanbe', a: '#115E59', b: '#99F6E4', tags: ['portraits', 'cities'] },
+      { id: 'madina', name: 'Madina Rahimova', age: 27, gender: 'f', km: 15, rank: 7, verified: true, city: 'Dushanbe', a: '#9F1239', b: '#FECDD3', tags: ['portraits', 'cities'] },
       { id: 'lina', name: 'Lina Berg', age: 35, gender: 'f', km: 32, rank: 8, verified: true, city: 'Stockholm', a: '#9F1239', b: '#F9A8D4', tags: ['walks', 'design'] },
       { id: 'sofia', name: 'Sofia Rossi', age: 30, gender: 'f', km: 9, rank: 9, verified: true, city: 'Milan', a: '#9A3412', b: '#FB923C', tags: ['markets', 'cooking'] },
-      { id: 'elena', name: 'Elena Nowak', age: 29, gender: 'f', km: 21, rank: 10, verified: true, city: 'Warsaw', a: '#1E3A8A', b: '#C4B5FD', tags: ['books', 'cities'] },
-      { id: 'maya', name: 'Maya Costa', age: 26, gender: 'f', km: 48, rank: 11, verified: true, city: 'Lisbon', a: '#3F6212', b: '#A3E635', tags: ['clay', 'markets'] },
-      { id: 'nina', name: 'Nina Sokolova', age: 29, gender: 'f', km: 22, rank: 12, verified: true, city: 'St Petersburg', a: '#1E3A8A', b: '#DBEAFE', tags: ['books', 'cities'] },
+      { id: 'elena', name: 'Elena Nowak', age: 29, gender: 'f', km: 21, rank: 10, verified: true, city: 'Warsaw', a: '#BE123C', b: '#F9A8D4', tags: ['books', 'cities'] },
+      { id: 'maya', name: 'Maya Costa', age: 26, gender: 'f', km: 48, rank: 11, verified: true, city: 'Lisbon', a: '#B45309', b: '#FBBF24', tags: ['clay', 'markets'] },
+      { id: 'nina', name: 'Nina Sokolova', age: 29, gender: 'f', km: 22, rank: 12, verified: true, city: 'St Petersburg', a: '#9D174D', b: '#FECDD3', tags: ['books', 'cities'] },
       { id: 'isla', name: 'Isla Bennett', age: 32, gender: 'f', km: 36, rank: 13, verified: true, city: 'New York', a: '#7C2D12', b: '#FED7AA', tags: ['cities', 'markets'] },
       { id: 'kateryna', name: 'Kateryna Bondar', age: 24, gender: 'f', km: 19, rank: 14, verified: true, city: 'Lviv', a: '#9A3412', b: '#FDE68A', tags: ['walks', 'books'] },
-      { id: 'freya', name: 'Freya Lind', age: 34, gender: 'f', km: 43, rank: 15, verified: true, city: 'Oslo', a: '#115E59', b: '#99F6E4', tags: ['walks', 'cities'] },
+      { id: 'freya', name: 'Freya Lind', age: 34, gender: 'f', km: 43, rank: 15, verified: true, city: 'Oslo', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
       { id: 'amelie', name: 'Amelie Laurent', age: 30, gender: 'f', km: 12, rank: 16, verified: true, city: 'Lyon', a: '#9F1239', b: '#FECDD3', tags: ['cooking', 'markets'] },
-      { id: 'greta', name: 'Greta Huber', age: 32, gender: 'f', km: 27, rank: 17, verified: true, city: 'Vienna', a: '#1E1B4B', b: '#C4B5FD', tags: ['books', 'piano'] },
+      { id: 'greta', name: 'Greta Huber', age: 32, gender: 'f', km: 27, rank: 17, verified: true, city: 'Vienna', a: '#9F1239', b: '#F9A8D4', tags: ['books', 'piano'] },
       { id: 'leyla', name: 'Leyla Annayeva', age: 23, gender: 'f', km: 49, rank: 18, verified: true, city: 'Turkmenabat', a: '#B45309', b: '#FDE68A', tags: ['walks', 'markets'] },
-      { id: 'zarina', name: 'Zarina Karimova', age: 33, gender: 'f', km: 16, rank: 19, verified: true, city: 'Khujand', a: '#115E59', b: '#5EEAD4', tags: ['portraits', 'books'] },
-      { id: 'polina', name: 'Polina Kravtsova', age: 25, gender: 'f', km: 33, rank: 20, verified: true, city: 'Brest', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'zarina', name: 'Zarina Karimova', age: 33, gender: 'f', km: 16, rank: 19, verified: true, city: 'Khujand', a: '#9F1239', b: '#FB7185', tags: ['portraits', 'books'] },
+      { id: 'polina', name: 'Polina Kravtsova', age: 25, gender: 'f', km: 33, rank: 20, verified: true, city: 'Brest', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'chloe', name: 'Chloe Adams', age: 34, gender: 'f', km: 8, rank: 21, verified: true, city: 'Chicago', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'cooking'] },
       { id: 'lucia', name: 'Lucia Bianchi', age: 31, gender: 'f', km: 39, rank: 22, verified: true, city: 'Rome', a: '#9A3412', b: '#FDBA74', tags: ['markets', 'walks'] },
-      { id: 'anastasia', name: 'Anastasia Melnyk', age: 22, gender: 'f', km: 25, rank: 23, verified: true, city: 'Odesa', a: '#0F172A', b: '#93C5FD', tags: ['cities', 'walks'] },
-      { id: 'marie', name: 'Marie Peeters', age: 33, gender: 'f', km: 14, rank: 24, verified: true, city: 'Brussels', a: '#1E1B4B', b: '#A78BFA', tags: ['design', 'books'] },
+      { id: 'anastasia', name: 'Anastasia Melnyk', age: 22, gender: 'f', km: 25, rank: 23, verified: true, city: 'Odesa', a: '#1C1917', b: '#FDA4AF', tags: ['cities', 'walks'] },
+      { id: 'marie', name: 'Marie Peeters', age: 33, gender: 'f', km: 14, rank: 24, verified: true, city: 'Brussels', a: '#9F1239', b: '#FB7185', tags: ['design', 'books'] },
       { id: 'svetlana', name: 'Svetlana Orlova', age: 36, gender: 'f', km: 46, rank: 25, verified: true, city: 'Kazan', a: '#7C2D12', b: '#FECACA', tags: ['books', 'cities'] },
-      { id: 'hanna', name: 'Hanna Virtanen', age: 25, gender: 'f', km: 6, rank: 26, verified: true, city: 'Helsinki', a: '#155E75', b: '#A5F3FC', tags: ['design', 'walks'] },
-      { id: 'ingrid', name: 'Ingrid Nielsen', age: 36, gender: 'f', km: 31, rank: 27, verified: true, city: 'Copenhagen', a: '#3F6212', b: '#D9F99D', tags: ['cooking', 'markets'] },
+      { id: 'hanna', name: 'Hanna Virtanen', age: 25, gender: 'f', km: 6, rank: 26, verified: true, city: 'Helsinki', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'walks'] },
+      { id: 'ingrid', name: 'Ingrid Nielsen', age: 36, gender: 'f', km: 31, rank: 27, verified: true, city: 'Copenhagen', a: '#B45309', b: '#FDE68A', tags: ['cooking', 'markets'] },
       { id: 'hana', name: 'Hana Sato', age: 37, gender: 'f', km: 29, rank: 40, verified: true, city: 'Tokyo', a: '#9D174D', b: '#FB7185', tags: ['design', 'cooking'] },
-      { id: 'yuna', name: 'Yuna Park', age: 23, gender: 'f', km: 13, rank: 41, verified: true, city: 'Seoul', a: '#1D4ED8', b: '#93C5FD', tags: ['design', 'walks'] },
-      { id: 'iris', name: 'Iris Chen', age: 39, gender: 'f', km: 41, rank: 42, verified: true, city: 'Singapore', a: '#115E59', b: '#5EEAD4', tags: ['design', 'walks'] },
+      { id: 'yuna', name: 'Yuna Park', age: 23, gender: 'f', km: 13, rank: 41, verified: true, city: 'Seoul', a: '#BE123C', b: '#FDA4AF', tags: ['design', 'walks'] },
+      { id: 'iris', name: 'Iris Chen', age: 39, gender: 'f', km: 41, rank: 42, verified: true, city: 'Singapore', a: '#9F1239', b: '#FB7185', tags: ['design', 'walks'] },
       { id: 'noor', name: 'Noor Hassan', age: 38, gender: 'f', km: 35, rank: 43, verified: true, city: 'Dubai', a: '#9A3412', b: '#FDE68A', tags: ['cities', 'portraits'] },
-      { id: 'mila', name: 'Mila Horak', age: 20, gender: 'f', km: 11, rank: 28, verified: true, city: 'Prague', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'walks'] },
+      { id: 'mila', name: 'Mila Horak', age: 20, gender: 'f', km: 11, rank: 28, verified: true, city: 'Prague', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'walks'] },
       { id: 'klara', name: 'Klara Nagy', age: 21, gender: 'f', km: 24, rank: 29, verified: true, city: 'Budapest', a: '#9F1239', b: '#FECDD3', tags: ['books', 'cities'] },
       { id: 'nargiza', name: 'Nargiza Atayeva', age: 21, gender: 'f', km: 42, rank: 30, verified: true, city: 'Mary', a: '#B45309', b: '#FDE68A', tags: ['walks', 'books'] },
       { id: 'tanya', name: 'Tanya Morozova', age: 27, gender: 'f', km: 17, rank: 31, verified: true, city: 'Samara', a: '#7C2D12', b: '#FECACA', tags: ['cities', 'books'] },
-      { id: 'nadia', name: 'Nadia Wisniewska', age: 35, gender: 'f', km: 29, rank: 32, verified: true, city: 'Warsaw', a: '#1E3A8A', b: '#C4B5FD', tags: ['books', 'cities'] },
-      { id: 'vera', name: 'Vera Savina', age: 37, gender: 'f', km: 8, rank: 33, verified: true, city: 'Minsk', a: '#1E3A8A', b: '#BFDBFE', tags: ['books', 'walks'] },
+      { id: 'nadia', name: 'Nadia Wisniewska', age: 35, gender: 'f', km: 29, rank: 32, verified: true, city: 'Warsaw', a: '#BE123C', b: '#F9A8D4', tags: ['books', 'cities'] },
+      { id: 'vera', name: 'Vera Savina', age: 37, gender: 'f', km: 8, rank: 33, verified: true, city: 'Minsk', a: '#9D174D', b: '#FBCFE8', tags: ['books', 'walks'] },
       { id: 'irina', name: 'Irina Belova', age: 38, gender: 'f', km: 36, rank: 34, verified: true, city: 'Moscow', a: '#9F1239', b: '#FECDD3', tags: ['books', 'cities'] },
       { id: 'oksana', name: 'Oksana Shevchenko', age: 39, gender: 'f', km: 22, rank: 35, verified: true, city: 'Kharkiv', a: '#9A3412', b: '#FDE68A', tags: ['walks', 'cities'] },
-      { id: 'elina', name: 'Elina Tamm', age: 40, gender: 'f', km: 45, rank: 36, verified: true, city: 'Tallinn', a: '#155E75', b: '#A5F3FC', tags: ['cities', 'walks'] },
-      { id: 'leo', name: 'Leo Martín', age: 31, gender: 'm', km: 42, rank: 80, verified: true, city: 'Barcelona', a: '#0F172A', b: '#6366F1', tags: ['houses', 'cities'] },
-      { id: 'noah', name: 'Noah Keller', age: 33, gender: 'm', km: 46, rank: 81, verified: false, city: 'Berlin', a: '#155E75', b: '#38BDF8', tags: ['piano', 'cities'] },
-      { id: 'adam', name: 'Adam Cole', age: 30, gender: 'm', km: 40, rank: 82, verified: true, city: 'Boston', a: '#0F172A', b: '#94A3B8', tags: ['books', 'cities'] },
-      { id: 'mark', name: 'Mark Vogel', age: 35, gender: 'm', km: 28, rank: 83, verified: false, city: 'Munich', a: '#1E3A8A', b: '#BFDBFE', tags: ['piano', 'cities'] },
-      { id: 'james', name: 'James Hartley', age: 31, gender: 'm', km: 11, rank: 84, verified: true, city: 'London', a: '#1E3A8A', b: '#BFDBFE', tags: ['books', 'cities'] },
-      { id: 'julien', name: 'Julien Moreau', age: 28, gender: 'm', km: 23, rank: 85, verified: true, city: 'Paris', a: '#1E1B4B', b: '#C4B5FD', tags: ['cooking', 'markets'] },
+      { id: 'elina', name: 'Elina Tamm', age: 40, gender: 'f', km: 45, rank: 36, verified: true, city: 'Tallinn', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'walks'] },
+      { id: 'leo', name: 'Leo Martín', age: 31, gender: 'm', km: 42, rank: 80, verified: true, city: 'Barcelona', a: '#1C1917', b: '#FB7185', tags: ['houses', 'cities'] },
+      { id: 'noah', name: 'Noah Keller', age: 33, gender: 'm', km: 46, rank: 81, verified: false, city: 'Berlin', a: '#9D174D', b: '#FB7185', tags: ['piano', 'cities'] },
+      { id: 'adam', name: 'Adam Cole', age: 30, gender: 'm', km: 40, rank: 82, verified: true, city: 'Boston', a: '#1C1917', b: '#A8A29E', tags: ['books', 'cities'] },
+      { id: 'mark', name: 'Mark Vogel', age: 35, gender: 'm', km: 28, rank: 83, verified: false, city: 'Munich', a: '#9D174D', b: '#FBCFE8', tags: ['piano', 'cities'] },
+      { id: 'james', name: 'James Hartley', age: 31, gender: 'm', km: 11, rank: 84, verified: true, city: 'London', a: '#9D174D', b: '#FBCFE8', tags: ['books', 'cities'] },
+      { id: 'julien', name: 'Julien Moreau', age: 28, gender: 'm', km: 23, rank: 85, verified: true, city: 'Paris', a: '#9F1239', b: '#F9A8D4', tags: ['cooking', 'markets'] },
       { id: 'marco', name: 'Marco Ricci', age: 34, gender: 'm', km: 17, rank: 86, verified: true, city: 'Rome', a: '#9A3412', b: '#FDBA74', tags: ['cities', 'walks'] },
       { id: 'dmitri', name: 'Dmitri Sokolov', age: 27, gender: 'm', km: 38, rank: 87, verified: true, city: 'Moscow', a: '#7C2D12', b: '#FECACA', tags: ['cities', 'books'] },
       { id: 'andriy', name: 'Andriy Koval', age: 26, gender: 'm', km: 29, rank: 88, verified: true, city: 'Kyiv', a: '#9A3412', b: '#FDE68A', tags: ['design', 'cities'] },
-      { id: 'erik', name: 'Erik Lind', age: 30, gender: 'm', km: 7, rank: 89, verified: true, city: 'Stockholm', a: '#115E59', b: '#99F6E4', tags: ['piano', 'walks'] },
-      { id: 'lucas', name: 'Lucas Almeida', age: 29, gender: 'm', km: 44, rank: 90, verified: true, city: 'Sao Paulo', a: '#3F6212', b: '#D9F99D', tags: ['markets', 'cities'] },
-      { id: 'kenji', name: 'Kenji Mori', age: 33, gender: 'm', km: 21, rank: 91, verified: true, city: 'Tokyo', a: '#0F172A', b: '#93C5FD', tags: ['design', 'cities'] },
+      { id: 'erik', name: 'Erik Lind', age: 30, gender: 'm', km: 7, rank: 89, verified: true, city: 'Stockholm', a: '#9F1239', b: '#FECDD3', tags: ['piano', 'walks'] },
+      { id: 'lucas', name: 'Lucas Almeida', age: 29, gender: 'm', km: 44, rank: 90, verified: true, city: 'Sao Paulo', a: '#B45309', b: '#FDE68A', tags: ['markets', 'cities'] },
+      { id: 'kenji', name: 'Kenji Mori', age: 33, gender: 'm', km: 21, rank: 91, verified: true, city: 'Tokyo', a: '#1C1917', b: '#FDA4AF', tags: ['design', 'cities'] },
       { id: 'omar', name: 'Omar Haddad', age: 32, gender: 'm', km: 35, rank: 92, verified: true, city: 'Dubai', a: '#B45309', b: '#FDE68A', tags: ['cities', 'houses'] },
       { id: 'emre', name: 'Emre Yilmaz', age: 25, gender: 'm', km: 9, rank: 93, verified: true, city: 'Istanbul', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'books'] },
-      { id: 'liam', name: 'Liam Walsh', age: 36, gender: 'm', km: 47, rank: 94, verified: true, city: 'Sydney', a: '#155E75', b: '#A5F3FC', tags: ['walks', 'cities'] },
-      { id: 'sean', name: 'Sean Murphy', age: 24, gender: 'm', km: 18, rank: 95, verified: true, city: 'Dublin', a: '#166534', b: '#BBF7D0', tags: ['books', 'cities'] },
-      { id: 'pavel', name: 'Pavel Romanov', age: 21, gender: 'm', km: 14, rank: 96, verified: true, city: 'Minsk', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'walks'] },
+      { id: 'liam', name: 'Liam Walsh', age: 36, gender: 'm', km: 47, rank: 94, verified: true, city: 'Sydney', a: '#9D174D', b: '#FBCFE8', tags: ['walks', 'cities'] },
+      { id: 'sean', name: 'Sean Murphy', age: 24, gender: 'm', km: 18, rank: 95, verified: true, city: 'Dublin', a: '#9A3412', b: '#FDBA74', tags: ['books', 'cities'] },
+      { id: 'pavel', name: 'Pavel Romanov', age: 21, gender: 'm', km: 14, rank: 96, verified: true, city: 'Minsk', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'walks'] },
       { id: 'anton', name: 'Anton Melnyk', age: 23, gender: 'm', km: 27, rank: 97, verified: true, city: 'Kyiv', a: '#9A3412', b: '#FDE68A', tags: ['cities', 'books'] },
-      { id: 'henrik', name: 'Henrik Dahl', age: 37, gender: 'm', km: 19, rank: 98, verified: true, city: 'Oslo', a: '#115E59', b: '#99F6E4', tags: ['walks', 'houses'] },
-      { id: 'victor', name: 'Victor Bernard', age: 38, gender: 'm', km: 33, rank: 99, verified: true, city: 'Lyon', a: '#1E1B4B', b: '#C4B5FD', tags: ['books', 'cities'] },
-      { id: 'daniel', name: 'Daniel Brooks', age: 39, gender: 'm', km: 41, rank: 100, verified: true, city: 'Chicago', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'houses'] },
+      { id: 'henrik', name: 'Henrik Dahl', age: 37, gender: 'm', km: 19, rank: 98, verified: true, city: 'Oslo', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'houses'] },
+      { id: 'victor', name: 'Victor Bernard', age: 38, gender: 'm', km: 33, rank: 99, verified: true, city: 'Lyon', a: '#9F1239', b: '#F9A8D4', tags: ['books', 'cities'] },
+      { id: 'daniel', name: 'Daniel Brooks', age: 39, gender: 'm', km: 41, rank: 100, verified: true, city: 'Chicago', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'houses'] },
       { id: 'sergei', name: 'Sergei Orlov', age: 40, gender: 'm', km: 12, rank: 101, verified: true, city: 'Kazan', a: '#7C2D12', b: '#FECACA', tags: ['cities', 'books'] },
       { id: 'aisyah', name: 'Aisyah Rahman', age: 24, gender: 'f', km: 6, rank: 44, verified: true, city: 'Kuala Lumpur', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
-      { id: 'nurul', name: 'Nurul Idris', age: 27, gender: 'f', km: 18, rank: 45, verified: true, city: 'George Town', a: '#115E59', b: '#99F6E4', tags: ['walks', 'books'] },
-      { id: 'meiling', name: 'Mei Ling Chen', age: 29, gender: 'f', km: 31, rank: 46, verified: true, city: 'Guangzhou', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
-      { id: 'divya', name: 'Divya Nair', age: 33, gender: 'f', km: 14, rank: 47, verified: true, city: 'Shah Alam', a: '#3F6212', b: '#D9F99D', tags: ['books', 'walks'] },
+      { id: 'nurul', name: 'Nurul Idris', age: 27, gender: 'f', km: 18, rank: 45, verified: true, city: 'George Town', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'books'] },
+      { id: 'meiling', name: 'Mei Ling Chen', age: 29, gender: 'f', km: 31, rank: 46, verified: true, city: 'Guangzhou', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
+      { id: 'divya', name: 'Divya Nair', age: 33, gender: 'f', km: 14, rank: 47, verified: true, city: 'Shah Alam', a: '#B45309', b: '#FDE68A', tags: ['books', 'walks'] },
       { id: 'farah', name: 'Farah Aziz', age: 22, gender: 'f', km: 42, rank: 48, verified: true, city: 'Malacca', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'markets'] },
       { id: 'liyana', name: 'Liyana Omar', age: 36, gender: 'f', km: 23, rank: 49, verified: true, city: 'Johor Bahru', a: '#B45309', b: '#FDE68A', tags: ['walks', 'cities'] },
-      { id: 'yasmin', name: 'Yasmin Shah', age: 26, gender: 'f', km: 9, rank: 50, verified: true, city: 'Kuching', a: '#166534', b: '#BBF7D0', tags: ['cities', 'walks'] },
-      { id: 'intan', name: 'Intan Musa', age: 38, gender: 'f', km: 37, rank: 51, verified: true, city: 'Kota Kinabalu', a: '#155E75', b: '#A5F3FC', tags: ['books', 'cities'] },
-      { id: 'huda', name: 'Huda Karim', age: 23, gender: 'f', km: 11, rank: 52, verified: true, city: 'Petaling Jaya', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'yasmin', name: 'Yasmin Shah', age: 26, gender: 'f', km: 9, rank: 50, verified: true, city: 'Kuching', a: '#9A3412', b: '#FDBA74', tags: ['cities', 'walks'] },
+      { id: 'intan', name: 'Intan Musa', age: 38, gender: 'f', km: 37, rank: 51, verified: true, city: 'Kota Kinabalu', a: '#9D174D', b: '#FBCFE8', tags: ['books', 'cities'] },
+      { id: 'huda', name: 'Huda Karim', age: 23, gender: 'f', km: 11, rank: 52, verified: true, city: 'Petaling Jaya', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'syafiqah', name: 'Syafiqah Abdullah', age: 25, gender: 'f', km: 16, rank: 53, verified: true, city: 'Subang Jaya', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
-      { id: 'peiying', name: 'Pei Ying Zhou', age: 31, gender: 'f', km: 28, rank: 54, verified: true, city: 'Shenzhen', a: '#115E59', b: '#99F6E4', tags: ['books', 'cities'] },
-      { id: 'amira', name: 'Amira Hassan', age: 28, gender: 'f', km: 33, rank: 55, verified: true, city: 'Alor Setar', a: '#1E1B4B', b: '#C4B5FD', tags: ['walks', 'books'] },
+      { id: 'peiying', name: 'Pei Ying Zhou', age: 31, gender: 'f', km: 28, rank: 54, verified: true, city: 'Shenzhen', a: '#9F1239', b: '#FECDD3', tags: ['books', 'cities'] },
+      { id: 'amira', name: 'Amira Hassan', age: 28, gender: 'f', km: 33, rank: 55, verified: true, city: 'Alor Setar', a: '#9F1239', b: '#F9A8D4', tags: ['walks', 'books'] },
       { id: 'kavitha', name: 'Kavitha Rajan', age: 34, gender: 'f', km: 21, rank: 56, verified: true, city: 'Kuantan', a: '#9A3412', b: '#FDBA74', tags: ['cities', 'walks'] },
       { id: 'nadiah', name: 'Nadiah Yusof', age: 23, gender: 'f', km: 39, rank: 57, verified: true, city: 'Taiping', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'markets'] },
-      { id: 'suzanne', name: 'Su Wen Lin', age: 37, gender: 'f', km: 44, rank: 58, verified: true, city: 'Chengdu', a: '#0F172A', b: '#94A3B8', tags: ['books', 'cities'] },
-      { id: 'balqis', name: 'Balqis Osman', age: 30, gender: 'f', km: 19, rank: 59, verified: true, city: 'Sandakan', a: '#166534', b: '#BBF7D0', tags: ['markets', 'walks'] },
+      { id: 'suzanne', name: 'Su Wen Lin', age: 37, gender: 'f', km: 44, rank: 58, verified: true, city: 'Chengdu', a: '#1C1917', b: '#A8A29E', tags: ['books', 'cities'] },
+      { id: 'balqis', name: 'Balqis Osman', age: 30, gender: 'f', km: 19, rank: 59, verified: true, city: 'Sandakan', a: '#9A3412', b: '#FDBA74', tags: ['markets', 'walks'] },
       { id: 'fatimah', name: 'Fatimah Zain', age: 40, gender: 'f', km: 8, rank: 60, verified: true, city: 'Putrajaya', a: '#B45309', b: '#FDE68A', tags: ['cities', 'walks'] },
-      { id: 'jiawen', name: 'Jia Wen Xu', age: 22, gender: 'f', km: 27, rank: 61, verified: true, city: 'Hangzhou', a: '#1E3A8A', b: '#DBEAFE', tags: ['cities', 'books'] },
-      { id: 'rashida', name: 'Rashida Malik', age: 35, gender: 'f', km: 36, rank: 62, verified: true, city: 'Kangar', a: '#3F6212', b: '#D9F99D', tags: ['books', 'walks'] },
-      { id: 'wani', name: 'Wani Salim', age: 26, gender: 'f', km: 15, rank: 63, verified: true, city: 'Butterworth', a: '#155E75', b: '#A5F3FC', tags: ['cities', 'books'] },
+      { id: 'jiawen', name: 'Jia Wen Xu', age: 22, gender: 'f', km: 27, rank: 61, verified: true, city: 'Hangzhou', a: '#9D174D', b: '#FECDD3', tags: ['cities', 'books'] },
+      { id: 'rashida', name: 'Rashida Malik', age: 35, gender: 'f', km: 36, rank: 62, verified: true, city: 'Kangar', a: '#B45309', b: '#FDE68A', tags: ['books', 'walks'] },
+      { id: 'wani', name: 'Wani Salim', age: 26, gender: 'f', km: 15, rank: 63, verified: true, city: 'Butterworth', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'zalika', name: 'Zalika Rahman', age: 29, gender: 'f', km: 5, rank: 64, verified: true, city: 'Kuala Lumpur', a: '#0F172A', b: '#F9A8D4', tags: ['cities', 'design'] },
       { id: 'soraya', name: 'Soraya Hassan', age: 32, gender: 'f', km: 12, rank: 65, verified: true, city: 'Petaling Jaya', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
-      { id: 'elaine', name: 'Yi Ning Zhao', age: 27, gender: 'f', km: 20, rank: 66, verified: true, city: 'Shanghai', a: '#1E1B4B', b: '#C4B5FD', tags: ['cities', 'design'] },
-      { id: 'huixin', name: 'Hui Xin Li', age: 26, gender: 'f', km: 7, rank: 67, verified: true, city: 'Beijing', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'design'] },
+      { id: 'elaine', name: 'Yi Ning Zhao', age: 27, gender: 'f', km: 20, rank: 66, verified: true, city: 'Shanghai', a: '#9F1239', b: '#F9A8D4', tags: ['cities', 'design'] },
+      { id: 'huixin', name: 'Hui Xin Li', age: 26, gender: 'f', km: 7, rank: 67, verified: true, city: 'Beijing', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'design'] },
       { id: 'sabrina', name: 'Sabrina Musa', age: 30, gender: 'f', km: 17, rank: 68, verified: true, city: 'Malacca', a: '#B45309', b: '#FDE68A', tags: ['walks', 'cities'] },
       { id: 'meiqi', name: 'Mei Qi Huang', age: 28, gender: 'f', km: 10, rank: 69, verified: true, city: 'Shanghai', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
-      { id: 'annabel', name: 'An Qi Cheung', age: 25, gender: 'f', km: 13, rank: 70, verified: true, city: 'Hong Kong', a: '#115E59', b: '#99F6E4', tags: ['cities', 'design'] },
-      { id: 'poppy', name: 'Poppy Reed', age: 27, gender: 'f', km: 22, rank: 71, verified: true, city: 'Manchester', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
-      { id: 'hannahc', name: 'Hannah Cole', age: 24, gender: 'f', km: 34, rank: 72, verified: true, city: 'Bristol', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
+      { id: 'annabel', name: 'An Qi Cheung', age: 25, gender: 'f', km: 13, rank: 70, verified: true, city: 'Hong Kong', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'design'] },
+      { id: 'poppy', name: 'Poppy Reed', age: 27, gender: 'f', km: 22, rank: 71, verified: true, city: 'Manchester', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
+      { id: 'hannahc', name: 'Hannah Cole', age: 24, gender: 'f', km: 34, rank: 72, verified: true, city: 'Bristol', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
       { id: 'imogen', name: 'Imogen Hart', age: 30, gender: 'f', km: 9, rank: 73, verified: true, city: 'London', a: '#0F172A', b: '#F9A8D4', tags: ['cities', 'design'] },
       { id: 'camille', name: 'Camille Bernard', age: 26, gender: 'f', km: 18, rank: 74, verified: true, city: 'Nantes', a: '#9A3412', b: '#FDBA74', tags: ['cities', 'books'] },
       { id: 'lea', name: 'Lea Martin', age: 32, gender: 'f', km: 29, rank: 75, verified: true, city: 'Toulouse', a: '#9F1239', b: '#FECDD3', tags: ['markets', 'walks'] },
-      { id: 'ines', name: 'Ines Moreau', age: 28, gender: 'f', km: 11, rank: 76, verified: true, city: 'Paris', a: '#1E1B4B', b: '#C4B5FD', tags: ['cities', 'design'] },
+      { id: 'ines', name: 'Ines Moreau', age: 28, gender: 'f', km: 11, rank: 76, verified: true, city: 'Paris', a: '#9F1239', b: '#F9A8D4', tags: ['cities', 'design'] },
       { id: 'rina', name: 'Rina Sato', age: 26, gender: 'f', km: 16, rank: 77, verified: true, city: 'Tokyo', a: '#9D174D', b: '#FB7185', tags: ['cities', 'design'] },
-      { id: 'seoyeon', name: 'Seo-yeon Kim', age: 29, gender: 'f', km: 8, rank: 78, verified: true, city: 'Seoul', a: '#1D4ED8', b: '#93C5FD', tags: ['cities', 'design'] },
+      { id: 'seoyeon', name: 'Seo-yeon Kim', age: 29, gender: 'f', km: 8, rank: 78, verified: true, city: 'Seoul', a: '#BE123C', b: '#FDA4AF', tags: ['cities', 'design'] },
       { id: 'alisa', name: 'Alisa Morozova', age: 31, gender: 'f', km: 14, rank: 79, verified: true, city: 'Moscow', a: '#7C2D12', b: '#FECACA', tags: ['cities', 'books'] },
-      { id: 'ruby', name: 'Ruby Bennett', age: 26, gender: 'f', km: 18, rank: 102, verified: true, city: 'Melbourne', a: '#166534', b: '#BBF7D0', tags: ['markets', 'walks'] },
-      { id: 'paige', name: 'Paige Walker', age: 24, gender: 'f', km: 12, rank: 103, verified: true, city: 'Sydney', a: '#155E75', b: '#A5F3FC', tags: ['walks', 'cities'] },
+      { id: 'ruby', name: 'Ruby Bennett', age: 26, gender: 'f', km: 18, rank: 102, verified: true, city: 'Melbourne', a: '#9A3412', b: '#FDBA74', tags: ['markets', 'walks'] },
+      { id: 'paige', name: 'Paige Walker', age: 24, gender: 'f', km: 12, rank: 103, verified: true, city: 'Sydney', a: '#9D174D', b: '#FBCFE8', tags: ['walks', 'cities'] },
       { id: 'brooke', name: 'Brooke Allen', age: 27, gender: 'f', km: 22, rank: 104, verified: true, city: 'Los Angeles', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'design'] },
-      { id: 'nora', name: 'Nora Blake', age: 31, gender: 'f', km: 16, rank: 105, verified: true, city: 'Austin', a: '#1E3A8A', b: '#BFDBFE', tags: ['books', 'cities'] },
+      { id: 'nora', name: 'Nora Blake', age: 31, gender: 'f', km: 16, rank: 105, verified: true, city: 'Austin', a: '#9D174D', b: '#FBCFE8', tags: ['books', 'cities'] },
       { id: 'tessa', name: 'Tessa Quinn', age: 23, gender: 'f', km: 28, rank: 106, verified: true, city: 'Portland', a: '#B45309', b: '#FDE68A', tags: ['cities', 'walks'] },
       { id: 'marina', name: 'Marina Cole', age: 29, gender: 'f', km: 9, rank: 107, verified: true, city: 'Miami', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'walks'] },
       { id: 'nuria', name: 'Nuria Soler', age: 34, gender: 'f', km: 6, rank: 108, verified: true, city: 'Barcelona', a: '#9A3412', b: '#FDBA74', tags: ['cities', 'walks'] },
       { id: 'mali', name: 'Mali Srisai', age: 25, gender: 'f', km: 14, rank: 109, verified: true, city: 'Bangkok', a: '#B45309', b: '#FDE68A', tags: ['cities', 'design'] },
-      { id: 'lena', name: 'Lena Klein', age: 29, gender: 'f', km: 12, rank: 110, verified: true, city: 'Berlin', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'lena', name: 'Lena Klein', age: 29, gender: 'f', km: 12, rank: 110, verified: true, city: 'Berlin', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'mara', name: 'Mara Hoffmann', age: 26, gender: 'f', km: 21, rank: 111, verified: true, city: 'Hamburg', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'jana', name: 'Jana Becker', age: 32, gender: 'f', km: 8, rank: 112, verified: true, city: 'Cologne', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'jana', name: 'Jana Becker', age: 32, gender: 'f', km: 8, rank: 112, verified: true, city: 'Cologne', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'saskia', name: 'Saskia Weber', age: 24, gender: 'f', km: 33, rank: 113, verified: true, city: 'Frankfurt', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'frieda', name: 'Frieda Vogel', age: 34, gender: 'f', km: 17, rank: 114, verified: true, city: 'Munich', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'pia', name: 'Pia Schubert', age: 27, gender: 'f', km: 41, rank: 115, verified: true, city: 'Stuttgart', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'helene', name: 'Helene Krause', age: 31, gender: 'f', km: 6, rank: 116, verified: true, city: 'Dresden', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'frieda', name: 'Frieda Vogel', age: 34, gender: 'f', km: 17, rank: 114, verified: true, city: 'Munich', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'pia', name: 'Pia Schubert', age: 27, gender: 'f', km: 41, rank: 115, verified: true, city: 'Stuttgart', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'helene', name: 'Helene Krause', age: 31, gender: 'f', km: 6, rank: 116, verified: true, city: 'Dresden', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'lotta', name: 'Lotta Fischer', age: 23, gender: 'f', km: 28, rank: 117, verified: true, city: 'Leipzig', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'annika', name: 'Annika Braun', age: 36, gender: 'f', km: 14, rank: 118, verified: true, city: 'Dusseldorf', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'annika', name: 'Annika Braun', age: 36, gender: 'f', km: 14, rank: 118, verified: true, city: 'Dusseldorf', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'nele', name: 'Nele Wagner', age: 28, gender: 'f', km: 37, rank: 119, verified: true, city: 'Bremen', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'carla', name: 'Carla Schulz', age: 33, gender: 'f', km: 19, rank: 120, verified: true, city: 'Nuremberg', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'mina', name: 'Mina Kruger', age: 25, gender: 'f', km: 45, rank: 121, verified: true, city: 'Hanover', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'yilin', name: 'Yi Lin Gao', age: 30, gender: 'f', km: 16, rank: 122, verified: true, city: 'Chengdu', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'carla', name: 'Carla Schulz', age: 33, gender: 'f', km: 19, rank: 120, verified: true, city: 'Nuremberg', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'mina', name: 'Mina Kruger', age: 25, gender: 'f', km: 45, rank: 121, verified: true, city: 'Hanover', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'yilin', name: 'Yi Lin Gao', age: 30, gender: 'f', km: 16, rank: 122, verified: true, city: 'Chengdu', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'xue', name: 'Xue Lin', age: 26, gender: 'f', km: 9, rank: 123, verified: true, city: 'Beijing', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'qian', name: 'Qian Zhao', age: 28, gender: 'f', km: 22, rank: 124, verified: true, city: 'Hangzhou', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'qian', name: 'Qian Zhao', age: 28, gender: 'f', km: 22, rank: 124, verified: true, city: 'Hangzhou', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'ruoxi', name: 'Ruo Xi Wu', age: 24, gender: 'f', km: 31, rank: 125, verified: true, city: 'Shenzhen', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'mengyao', name: 'Meng Yao Tan', age: 33, gender: 'f', km: 11, rank: 126, verified: true, city: 'Guangzhou', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'lan', name: 'Lan Zhou', age: 27, gender: 'f', km: 27, rank: 127, verified: true, city: 'Shanghai', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'mio', name: 'Mio Abe', age: 25, gender: 'f', km: 18, rank: 128, verified: true, city: 'Osaka', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'mengyao', name: 'Meng Yao Tan', age: 33, gender: 'f', km: 11, rank: 126, verified: true, city: 'Guangzhou', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'lan', name: 'Lan Zhou', age: 27, gender: 'f', km: 27, rank: 127, verified: true, city: 'Shanghai', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'mio', name: 'Mio Abe', age: 25, gender: 'f', km: 18, rank: 128, verified: true, city: 'Osaka', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'yuki', name: 'Yuki Mori', age: 29, gender: 'f', km: 36, rank: 129, verified: true, city: 'Kyoto', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'astrid', name: 'Astrid Holm', age: 28, gender: 'f', km: 14, rank: 130, verified: true, city: 'Stockholm', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'astrid', name: 'Astrid Holm', age: 28, gender: 'f', km: 14, rank: 130, verified: true, city: 'Stockholm', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'maja', name: 'Maja Lind', age: 33, gender: 'f', km: 29, rank: 131, verified: true, city: 'Gothenburg', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'elin', name: 'Elin Berg', age: 24, gender: 'f', km: 7, rank: 132, verified: true, city: 'Malmo', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'saga', name: 'Saga Nystrom', age: 36, gender: 'f', km: 42, rank: 133, verified: true, city: 'Uppsala', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'beatriz', name: 'Beatriz Costa', age: 27, gender: 'f', km: 15, rank: 134, verified: true, city: 'Lisbon', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'elin', name: 'Elin Berg', age: 24, gender: 'f', km: 7, rank: 132, verified: true, city: 'Malmo', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'saga', name: 'Saga Nystrom', age: 36, gender: 'f', km: 42, rank: 133, verified: true, city: 'Uppsala', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'beatriz', name: 'Beatriz Costa', age: 27, gender: 'f', km: 15, rank: 134, verified: true, city: 'Lisbon', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'rita', name: 'Rita Alves', age: 31, gender: 'f', km: 26, rank: 135, verified: true, city: 'Porto', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'inesp', name: 'Ines Pereira', age: 24, gender: 'f', km: 38, rank: 136, verified: true, city: 'Coimbra', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'inesp', name: 'Ines Pereira', age: 24, gender: 'f', km: 38, rank: 136, verified: true, city: 'Coimbra', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'catarina', name: 'Catarina Reis', age: 35, gender: 'f', km: 19, rank: 137, verified: true, city: 'Faro', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'solveig', name: 'Solveig Dahl', age: 29, gender: 'f', km: 11, rank: 138, verified: true, city: 'Oslo', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'thea', name: 'Thea Berg', age: 26, gender: 'f', km: 34, rank: 139, verified: true, city: 'Bergen', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'idun', name: 'Idun Hauge', age: 34, gender: 'f', km: 8, rank: 140, verified: true, city: 'Trondheim', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'solveig', name: 'Solveig Dahl', age: 29, gender: 'f', km: 11, rank: 138, verified: true, city: 'Oslo', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'thea', name: 'Thea Berg', age: 26, gender: 'f', km: 34, rank: 139, verified: true, city: 'Bergen', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'idun', name: 'Idun Hauge', age: 34, gender: 'f', km: 8, rank: 140, verified: true, city: 'Trondheim', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'liv', name: 'Liv Solberg', age: 23, gender: 'f', km: 46, rank: 141, verified: true, city: 'Tromso', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'elsa', name: 'Elsa Huber', age: 30, gender: 'f', km: 13, rank: 142, verified: true, city: 'Vienna', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'elsa', name: 'Elsa Huber', age: 30, gender: 'f', km: 13, rank: 142, verified: true, city: 'Vienna', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'lara', name: 'Lara Steiner', age: 25, gender: 'f', km: 28, rank: 143, verified: true, city: 'Salzburg', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'marlene', name: 'Marlene Gruber', age: 37, gender: 'f', km: 21, rank: 144, verified: true, city: 'Graz', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'sophiea', name: 'Sophie Aigner', age: 28, gender: 'f', km: 40, rank: 145, verified: true, city: 'Innsbruck', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'elise', name: 'Elise Peeters', age: 27, gender: 'f', km: 10, rank: 146, verified: true, city: 'Brussels', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'marlene', name: 'Marlene Gruber', age: 37, gender: 'f', km: 21, rank: 144, verified: true, city: 'Graz', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'sophiea', name: 'Sophie Aigner', age: 28, gender: 'f', km: 40, rank: 145, verified: true, city: 'Innsbruck', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'elise', name: 'Elise Peeters', age: 27, gender: 'f', km: 10, rank: 146, verified: true, city: 'Brussels', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'noemie', name: 'Noemie Laurent', age: 32, gender: 'f', km: 24, rank: 147, verified: true, city: 'Antwerp', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'lien', name: 'Lien Jacobs', age: 24, gender: 'f', km: 17, rank: 148, verified: true, city: 'Ghent', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'lien', name: 'Lien Jacobs', age: 24, gender: 'f', km: 17, rank: 148, verified: true, city: 'Ghent', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'fien', name: 'Fien Claes', age: 35, gender: 'f', km: 36, rank: 149, verified: true, city: 'Bruges', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'aino', name: 'Aino Virtanen', age: 27, gender: 'f', km: 9, rank: 150, verified: true, city: 'Helsinki', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'saara', name: 'Saara Korhonen', age: 31, gender: 'f', km: 22, rank: 151, verified: true, city: 'Tampere', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'emmi', name: 'Emmi Laine', age: 24, gender: 'f', km: 15, rank: 152, verified: true, city: 'Turku', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'aino', name: 'Aino Virtanen', age: 27, gender: 'f', km: 9, rank: 150, verified: true, city: 'Helsinki', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'saara', name: 'Saara Korhonen', age: 31, gender: 'f', km: 22, rank: 151, verified: true, city: 'Tampere', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'emmi', name: 'Emmi Laine', age: 24, gender: 'f', km: 15, rank: 152, verified: true, city: 'Turku', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'pinja', name: 'Pinja Niemi', age: 36, gender: 'f', km: 44, rank: 153, verified: true, city: 'Oulu', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'freja', name: 'Freja Nielsen', age: 28, gender: 'f', km: 12, rank: 154, verified: true, city: 'Copenhagen', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'freja', name: 'Freja Nielsen', age: 28, gender: 'f', km: 12, rank: 154, verified: true, city: 'Copenhagen', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'idad', name: 'Ida Moller', age: 25, gender: 'f', km: 30, rank: 155, verified: true, city: 'Aarhus', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'mette', name: 'Mette Sorensen', age: 33, gender: 'f', km: 18, rank: 156, verified: true, city: 'Odense', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'naja', name: 'Naja Holm', age: 30, gender: 'f', km: 39, rank: 157, verified: true, city: 'Aalborg', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'tereza', name: 'Tereza Horak', age: 26, gender: 'f', km: 8, rank: 158, verified: true, city: 'Prague', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'mette', name: 'Mette Sorensen', age: 33, gender: 'f', km: 18, rank: 156, verified: true, city: 'Odense', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'naja', name: 'Naja Holm', age: 30, gender: 'f', km: 39, rank: 157, verified: true, city: 'Aalborg', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'tereza', name: 'Tereza Horak', age: 26, gender: 'f', km: 8, rank: 158, verified: true, city: 'Prague', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'barbora', name: 'Barbora Novak', age: 32, gender: 'f', km: 27, rank: 159, verified: true, city: 'Brno', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'nikola', name: 'Nikola Svoboda', age: 24, gender: 'f', km: 16, rank: 160, verified: true, city: 'Ostrava', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'nikola', name: 'Nikola Svoboda', age: 24, gender: 'f', km: 16, rank: 160, verified: true, city: 'Ostrava', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'adela', name: 'Adela Kral', age: 35, gender: 'f', km: 41, rank: 161, verified: true, city: 'Plzen', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'zsofia', name: 'Zsofia Nagy', age: 29, gender: 'f', km: 13, rank: 162, verified: true, city: 'Budapest', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'reka', name: 'Reka Kovacs', age: 23, gender: 'f', km: 25, rank: 163, verified: true, city: 'Debrecen', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'boglarka', name: 'Boglarka Toth', age: 34, gender: 'f', km: 19, rank: 164, verified: true, city: 'Szeged', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'zsofia', name: 'Zsofia Nagy', age: 29, gender: 'f', km: 13, rank: 162, verified: true, city: 'Budapest', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'reka', name: 'Reka Kovacs', age: 23, gender: 'f', km: 25, rank: 163, verified: true, city: 'Debrecen', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'boglarka', name: 'Boglarka Toth', age: 34, gender: 'f', km: 19, rank: 164, verified: true, city: 'Szeged', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'dorina', name: 'Dorina Kiss', age: 27, gender: 'f', km: 37, rank: 165, verified: true, city: 'Pecs', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'katrin', name: 'Katrin Tamm', age: 30, gender: 'f', km: 11, rank: 166, verified: true, city: 'Tallinn', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'katrin', name: 'Katrin Tamm', age: 30, gender: 'f', km: 11, rank: 166, verified: true, city: 'Tallinn', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'liis', name: 'Liis Kask', age: 25, gender: 'f', km: 23, rank: 167, verified: true, city: 'Tartu', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'maarja', name: 'Maarja Saar', age: 33, gender: 'f', km: 34, rank: 168, verified: true, city: 'Parnu', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'helina', name: 'Helina Reis', age: 28, gender: 'f', km: 46, rank: 169, verified: true, city: 'Narva', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'alba', name: 'Alba Ruiz', age: 27, gender: 'f', km: 14, rank: 170, verified: true, city: 'Madrid', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'maarja', name: 'Maarja Saar', age: 33, gender: 'f', km: 34, rank: 168, verified: true, city: 'Parnu', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'helina', name: 'Helina Reis', age: 28, gender: 'f', km: 46, rank: 169, verified: true, city: 'Narva', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'alba', name: 'Alba Ruiz', age: 27, gender: 'f', km: 14, rank: 170, verified: true, city: 'Madrid', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'mar', name: 'Mar Vidal', age: 31, gender: 'f', km: 28, rank: 171, verified: true, city: 'Valencia', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'claudia', name: 'Claudia Navarro', age: 24, gender: 'f', km: 9, rank: 172, verified: true, city: 'Seville', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'claudia', name: 'Claudia Navarro', age: 24, gender: 'f', km: 9, rank: 172, verified: true, city: 'Seville', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'laia', name: 'Laia Ferrer', age: 34, gender: 'f', km: 42, rank: 173, verified: true, city: 'Bilbao', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'giulia', name: 'Giulia Conti', age: 28, gender: 'f', km: 16, rank: 174, verified: true, city: 'Milan', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'chiara', name: 'Chiara Romano', age: 25, gender: 'f', km: 31, rank: 175, verified: true, city: 'Florence', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'francesca', name: 'Francesca Greco', age: 33, gender: 'f', km: 20, rank: 176, verified: true, city: 'Naples', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'giulia', name: 'Giulia Conti', age: 28, gender: 'f', km: 16, rank: 174, verified: true, city: 'Milan', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'chiara', name: 'Chiara Romano', age: 25, gender: 'f', km: 31, rank: 175, verified: true, city: 'Florence', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'francesca', name: 'Francesca Greco', age: 33, gender: 'f', km: 20, rank: 176, verified: true, city: 'Naples', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'beatrice', name: 'Beatrice Fontana', age: 30, gender: 'f', km: 38, rank: 177, verified: true, city: 'Turin', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'zofia', name: 'Zofia Kowalska', age: 27, gender: 'f', km: 12, rank: 178, verified: true, city: 'Krakow', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'zofia', name: 'Zofia Kowalska', age: 27, gender: 'f', km: 12, rank: 178, verified: true, city: 'Krakow', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'kasia', name: 'Kasia Nowak', age: 24, gender: 'f', km: 29, rank: 179, verified: true, city: 'Gdansk', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'magda', name: 'Magda Zielinska', age: 32, gender: 'f', km: 18, rank: 180, verified: true, city: 'Wroclaw', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'aga', name: 'Aga Wisniewska', age: 36, gender: 'f', km: 44, rank: 181, verified: true, city: 'Poznan', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'aoife', name: 'Aoife Murphy', age: 26, gender: 'f', km: 8, rank: 182, verified: true, city: 'Dublin', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'magda', name: 'Magda Zielinska', age: 32, gender: 'f', km: 18, rank: 180, verified: true, city: 'Wroclaw', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'aga', name: 'Aga Wisniewska', age: 36, gender: 'f', km: 44, rank: 181, verified: true, city: 'Poznan', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'aoife', name: 'Aoife Murphy', age: 26, gender: 'f', km: 8, rank: 182, verified: true, city: 'Dublin', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'niamh', name: 'Niamh Kelly', age: 30, gender: 'f', km: 22, rank: 183, verified: true, city: 'Cork', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'orla', name: 'Orla Byrne', age: 23, gender: 'f', km: 35, rank: 184, verified: true, city: 'Galway', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'orla', name: 'Orla Byrne', age: 23, gender: 'f', km: 35, rank: 184, verified: true, city: 'Galway', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'maeve', name: 'Maeve Walsh', age: 35, gender: 'f', km: 17, rank: 185, verified: true, city: 'Limerick', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'wei', name: 'Wei Chen', age: 28, gender: 'm', km: 11, rank: 186, verified: true, city: 'Shanghai', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'haoz', name: 'Hao Zhang', age: 31, gender: 'm', km: 22, rank: 187, verified: true, city: 'Beijing', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'junli', name: 'Jun Li', age: 26, gender: 'm', km: 9, rank: 188, verified: true, city: 'Shenzhen', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'wei', name: 'Wei Chen', age: 28, gender: 'm', km: 11, rank: 186, verified: true, city: 'Shanghai', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'haoz', name: 'Hao Zhang', age: 31, gender: 'm', km: 22, rank: 187, verified: true, city: 'Beijing', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'junli', name: 'Jun Li', age: 26, gender: 'm', km: 9, rank: 188, verified: true, city: 'Shenzhen', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'taow', name: 'Tao Wang', age: 34, gender: 'm', km: 30, rank: 189, verified: true, city: 'Chengdu', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'mingz', name: 'Ming Zhou', age: 29, gender: 'm', km: 16, rank: 190, verified: true, city: 'Hangzhou', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'mingz', name: 'Ming Zhou', age: 29, gender: 'm', km: 16, rank: 190, verified: true, city: 'Hangzhou', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'boli', name: 'Bo Liu', age: 24, gender: 'm', km: 40, rank: 191, verified: true, city: 'Guangzhou', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'kaix', name: 'Kai Xu', age: 33, gender: 'm', km: 7, rank: 192, verified: true, city: 'Nanjing', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'pengh', name: 'Peng Huang', age: 27, gender: 'm', km: 25, rank: 193, verified: true, city: 'Wuhan', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'leis', name: 'Lei Sun', age: 30, gender: 'm', km: 18, rank: 194, verified: true, city: 'Xian', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'kaix', name: 'Kai Xu', age: 33, gender: 'm', km: 7, rank: 192, verified: true, city: 'Nanjing', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'pengh', name: 'Peng Huang', age: 27, gender: 'm', km: 25, rank: 193, verified: true, city: 'Wuhan', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'leis', name: 'Lei Sun', age: 30, gender: 'm', km: 18, rank: 194, verified: true, city: 'Xian', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'dongm', name: 'Dong Ma', age: 36, gender: 'm', km: 35, rank: 195, verified: true, city: 'Chongqing', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'fengh', name: 'Feng He', age: 23, gender: 'm', km: 13, rank: 196, verified: true, city: 'Qingdao', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'fengh', name: 'Feng He', age: 23, gender: 'm', km: 13, rank: 196, verified: true, city: 'Qingdao', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'yangg', name: 'Yang Gao', age: 32, gender: 'm', km: 44, rank: 197, verified: true, city: 'Tianjin', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'minjae', name: 'Min-jae Park', age: 27, gender: 'm', km: 8, rank: 198, verified: true, city: 'Seoul', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'jihoon', name: 'Ji-hoon Kim', age: 31, gender: 'm', km: 21, rank: 199, verified: true, city: 'Busan', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'seungwoo', name: 'Seung-woo Lee', age: 24, gender: 'm', km: 14, rank: 200, verified: true, city: 'Incheon', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'minjae', name: 'Min-jae Park', age: 27, gender: 'm', km: 8, rank: 198, verified: true, city: 'Seoul', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'jihoon', name: 'Ji-hoon Kim', age: 31, gender: 'm', km: 21, rank: 199, verified: true, city: 'Busan', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'seungwoo', name: 'Seung-woo Lee', age: 24, gender: 'm', km: 14, rank: 200, verified: true, city: 'Incheon', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'hyunwoo', name: 'Hyun-woo Choi', age: 29, gender: 'm', km: 33, rank: 201, verified: true, city: 'Daegu', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'taehyun', name: 'Tae-hyun Jung', age: 33, gender: 'm', km: 19, rank: 202, verified: true, city: 'Daejeon', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'taehyun', name: 'Tae-hyun Jung', age: 33, gender: 'm', km: 19, rank: 202, verified: true, city: 'Daejeon', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'sungmin', name: 'Sung-min Yoon', age: 26, gender: 'm', km: 27, rank: 203, verified: true, city: 'Gwangju', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'dohyun', name: 'Do-hyun Han', age: 35, gender: 'm', km: 12, rank: 204, verified: true, city: 'Suwon', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'jaehyuk', name: 'Jae-hyuk Shin', age: 30, gender: 'm', km: 41, rank: 205, verified: true, city: 'Jeju', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'hafiz', name: 'Hafiz Rahman', age: 27, gender: 'm', km: 6, rank: 206, verified: true, city: 'Kuala Lumpur', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'dohyun', name: 'Do-hyun Han', age: 35, gender: 'm', km: 12, rank: 204, verified: true, city: 'Suwon', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'jaehyuk', name: 'Jae-hyuk Shin', age: 30, gender: 'm', km: 41, rank: 205, verified: true, city: 'Jeju', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'hafiz', name: 'Hafiz Rahman', age: 27, gender: 'm', km: 6, rank: 206, verified: true, city: 'Kuala Lumpur', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'azlan', name: 'Azlan Idris', age: 31, gender: 'm', km: 18, rank: 207, verified: true, city: 'George Town', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'danial', name: 'Danial Omar', age: 24, gender: 'm', km: 29, rank: 208, verified: true, city: 'Johor Bahru', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'danial', name: 'Danial Omar', age: 24, gender: 'm', km: 29, rank: 208, verified: true, city: 'Johor Bahru', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'arif', name: 'Arif Shah', age: 29, gender: 'm', km: 15, rank: 209, verified: true, city: 'Kuching', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'rizal', name: 'Rizal Musa', age: 33, gender: 'm', km: 37, rank: 210, verified: true, city: 'Kota Kinabalu', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'ikram', name: 'Ikram Hassan', age: 26, gender: 'm', km: 11, rank: 211, verified: true, city: 'Ipoh', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'farid', name: 'Farid Aziz', age: 35, gender: 'm', km: 23, rank: 212, verified: true, city: 'Malacca', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'rizal', name: 'Rizal Musa', age: 33, gender: 'm', km: 37, rank: 210, verified: true, city: 'Kota Kinabalu', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'ikram', name: 'Ikram Hassan', age: 26, gender: 'm', km: 11, rank: 211, verified: true, city: 'Ipoh', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'farid', name: 'Farid Aziz', age: 35, gender: 'm', km: 23, rank: 212, verified: true, city: 'Malacca', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'harith', name: 'Harith Nair', age: 23, gender: 'm', km: 8, rank: 213, verified: true, city: 'Shah Alam', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'niran', name: 'Niran Srisai', age: 28, gender: 'm', km: 14, rank: 214, verified: true, city: 'Bangkok', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'niran', name: 'Niran Srisai', age: 28, gender: 'm', km: 14, rank: 214, verified: true, city: 'Bangkok', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'kitti', name: 'Kitti Chai', age: 32, gender: 'm', km: 26, rank: 215, verified: true, city: 'Chiang Mai', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'somchai', name: 'Somchai Wattana', age: 26, gender: 'm', km: 39, rank: 216, verified: true, city: 'Phuket', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'anan', name: 'Anan Phong', age: 34, gender: 'm', km: 17, rank: 217, verified: true, city: 'Pattaya', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'worawit', name: 'Worawit Saetang', age: 24, gender: 'm', km: 31, rank: 218, verified: true, city: 'Hat Yai', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'somchai', name: 'Somchai Wattana', age: 26, gender: 'm', km: 39, rank: 216, verified: true, city: 'Phuket', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'anan', name: 'Anan Phong', age: 34, gender: 'm', km: 17, rank: 217, verified: true, city: 'Pattaya', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'worawit', name: 'Worawit Saetang', age: 24, gender: 'm', km: 31, rank: 218, verified: true, city: 'Hat Yai', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'pracha', name: 'Pracha Boonmee', age: 29, gender: 'm', km: 12, rank: 219, verified: true, city: 'Khon Kaen', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'thanapol', name: 'Thanapol Dee', age: 31, gender: 'm', km: 44, rank: 220, verified: true, city: 'Chiang Rai', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'thanapol', name: 'Thanapol Dee', age: 31, gender: 'm', km: 44, rank: 220, verified: true, city: 'Chiang Rai', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'noppadon', name: 'Noppadon Kitti', age: 27, gender: 'm', km: 20, rank: 221, verified: true, city: 'Nakhon Ratchasima', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'maksim', name: 'Maksim Lis', age: 28, gender: 'm', km: 9, rank: 222, verified: true, city: 'Minsk', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'igor', name: 'Igor Kravtsov', age: 33, gender: 'm', km: 24, rank: 223, verified: true, city: 'Brest', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'vladb', name: 'Vlad Savin', age: 26, gender: 'm', km: 16, rank: 224, verified: true, city: 'Gomel', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'maksim', name: 'Maksim Lis', age: 28, gender: 'm', km: 9, rank: 222, verified: true, city: 'Minsk', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'igor', name: 'Igor Kravtsov', age: 33, gender: 'm', km: 24, rank: 223, verified: true, city: 'Brest', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'vladb', name: 'Vlad Savin', age: 26, gender: 'm', km: 16, rank: 224, verified: true, city: 'Gomel', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'artyom', name: 'Artyom Novik', age: 24, gender: 'm', km: 38, rank: 225, verified: true, city: 'Grodno', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
-      { id: 'olegb', name: 'Oleg Pavlenko', age: 31, gender: 'm', km: 13, rank: 226, verified: true, city: 'Vitebsk', a: '#115E59', b: '#99F6E4', tags: ['cities', 'books'] },
+      { id: 'olegb', name: 'Oleg Pavlenko', age: 31, gender: 'm', km: 13, rank: 226, verified: true, city: 'Vitebsk', a: '#9F1239', b: '#FECDD3', tags: ['cities', 'books'] },
       { id: 'romanb', name: 'Roman Bely', age: 29, gender: 'm', km: 27, rank: 227, verified: true, city: 'Mogilev', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
-      { id: 'bohdan', name: 'Bohdan Koval', age: 28, gender: 'm', km: 11, rank: 228, verified: true, city: 'Lviv', a: '#0F172A', b: '#94A3B8', tags: ['design', 'cities'] },
-      { id: 'taras', name: 'Taras Bondar', age: 31, gender: 'm', km: 22, rank: 229, verified: true, city: 'Kharkiv', a: '#166534', b: '#BBF7D0', tags: ['books', 'walks'] },
-      { id: 'mykola', name: 'Mykola Melnyk', age: 26, gender: 'm', km: 18, rank: 230, verified: true, city: 'Odesa', a: '#1E3A8A', b: '#BFDBFE', tags: ['cities', 'books'] },
+      { id: 'bohdan', name: 'Bohdan Koval', age: 28, gender: 'm', km: 11, rank: 228, verified: true, city: 'Lviv', a: '#1C1917', b: '#A8A29E', tags: ['design', 'cities'] },
+      { id: 'taras', name: 'Taras Bondar', age: 31, gender: 'm', km: 22, rank: 229, verified: true, city: 'Kharkiv', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
+      { id: 'mykola', name: 'Mykola Melnyk', age: 26, gender: 'm', km: 18, rank: 230, verified: true, city: 'Odesa', a: '#9D174D', b: '#FBCFE8', tags: ['cities', 'books'] },
       { id: 'yuriy', name: 'Yuriy Kravets', age: 34, gender: 'm', km: 35, rank: 231, verified: true, city: 'Dnipro', a: '#9F1239', b: '#FECDD3', tags: ['walks', 'cities'] },
-      { id: 'oleks', name: 'Oleksandr Petrenko', age: 29, gender: 'm', km: 14, rank: 232, verified: true, city: 'Zaporizhzhia', a: '#115E59', b: '#99F6E4', tags: ['design', 'cities'] },
+      { id: 'oleks', name: 'Oleksandr Petrenko', age: 29, gender: 'm', km: 14, rank: 232, verified: true, city: 'Zaporizhzhia', a: '#9F1239', b: '#FECDD3', tags: ['design', 'cities'] },
       { id: 'vasyl', name: 'Vasyl Romaniuk', age: 33, gender: 'm', km: 8, rank: 233, verified: true, city: 'Kyiv', a: '#9A3412', b: '#FDBA74', tags: ['books', 'walks'] },
-      { id: 'tobias', name: 'Tobias Klein', age: 29, gender: 'm', km: 15, rank: 234, verified: true, city: 'Berlin', a: '#0F172A', b: '#94A3B8', tags: ['cities', 'books'] },
-      { id: 'felix', name: 'Felix Hoffmann', age: 34, gender: 'm', km: 28, rank: 235, verified: true, city: 'Hamburg', a: '#166534', b: '#BBF7D0', tags: ['walks', 'cities'] },
-      { id: 'jonas', name: 'Jonas Becker', age: 26, gender: 'm', km: 10, rank: 236, verified: true, city: 'Cologne', a: '#1E3A8A', b: '#BFDBFE', tags: ['design', 'cities'] },
+      { id: 'tobias', name: 'Tobias Klein', age: 29, gender: 'm', km: 15, rank: 234, verified: true, city: 'Berlin', a: '#1C1917', b: '#A8A29E', tags: ['cities', 'books'] },
+      { id: 'felix', name: 'Felix Hoffmann', age: 34, gender: 'm', km: 28, rank: 235, verified: true, city: 'Hamburg', a: '#9A3412', b: '#FDBA74', tags: ['walks', 'cities'] },
+      { id: 'jonas', name: 'Jonas Becker', age: 26, gender: 'm', km: 10, rank: 236, verified: true, city: 'Cologne', a: '#9D174D', b: '#FBCFE8', tags: ['design', 'cities'] },
       { id: 'lukas', name: 'Lukas Vogel', age: 31, gender: 'm', km: 36, rank: 237, verified: true, city: 'Munich', a: '#9F1239', b: '#FECDD3', tags: ['books', 'walks'] },
     ];
 
@@ -2460,7 +2462,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
           </div>`;
       }
       const title = state.quiz === 'name' ? pack.nameTitle : pack.q[state.quiz];
-      const step = state.quiz === 'name' ? '' : `<p class="text-[12px] font-bold text-[#0F766E]">${esc(pack.step.replace('{n}', String(state.quiz + 1)))}</p>`;
+      const step = state.quiz === 'name' ? '' : `<p class="text-[12px] font-bold text-brand">${esc(pack.step.replace('{n}', String(state.quiz + 1)))}</p>`;
       host.innerHTML = `<div class="quiz-bg">
         <section class="quiz-card w-full rounded-[28px] bg-white p-4 shadow-card" role="dialog" aria-modal="true" aria-label="${esc(title)}">
           ${step}
@@ -3811,7 +3813,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
       document.documentElement.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
-      if (themeMeta) themeMeta.setAttribute('content', state.theme === 'dark' ? '#0B1220' : '#F8FAFC');
+      if (themeMeta) themeMeta.setAttribute('content', state.theme === 'dark' ? '#14090C' : '#FFF1F2');
       document.documentElement.dir = lang && lang.rtl ? 'rtl' : 'ltr';
       document.title = 'Vionai';
     }
@@ -3829,7 +3831,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       document.getElementById('tabbar').className = `shrink-0 bg-white/95 backdrop-blur border-t border-line shadow-bar grid grid-cols-5 px-1 pt-1.5 ${hidden}`;
       document.getElementById('tabbar').innerHTML = NAV.map(([id, ic, key]) => {
         const on = state.tab === id && !state.call;
-        return homeAnchor({ tab: id }, 'flex flex-col items-center gap-1 py-1', `<span class="w-11 h-7 rounded-full grid place-items-center ${on ? 'grad text-white' : 'text-slate-400'}"><span class="w-5 h-5">${icon(ic)}</span></span><span class="text-[10px] font-semibold leading-none ${on ? 'text-[#0F766E]' : 'text-slate-400'}">${esc(t(key))}</span>`, on ? 'aria-current="page"' : '');
+        return homeAnchor({ tab: id }, 'flex flex-col items-center gap-1 py-1', `<span class="w-11 h-7 rounded-full grid place-items-center ${on ? 'grad text-white' : 'text-slate-400'}"><span class="w-5 h-5">${icon(ic)}</span></span><span class="text-[10px] font-semibold leading-none ${on ? 'text-brand' : 'text-slate-400'}">${esc(t(key))}</span>`, on ? 'aria-current="page"' : '');
       }).join('');
     }
 
@@ -3837,9 +3839,9 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       return `<footer class="px-5 pt-8 pb-6 text-center">
         <p class="text-[12px] font-semibold text-ink">© 2026 Vionai</p>
         <div class="mt-3 flex justify-center gap-4 text-[12px] font-semibold">
-          <button type="button" data-action="sheet" data-sheet="safety" class="text-[#0F766E]">${esc(t('footer.safety'))}</button>
-          <button type="button" data-action="sheet" data-sheet="privacy" class="text-[#0F766E]">${esc(t('footer.privacy'))}</button>
-          <button type="button" data-action="sheet" data-sheet="help" class="text-[#0F766E]">${esc(t('footer.help'))}</button>
+          <button type="button" data-action="sheet" data-sheet="safety" class="text-brand">${esc(t('footer.safety'))}</button>
+          <button type="button" data-action="sheet" data-sheet="privacy" class="text-brand">${esc(t('footer.privacy'))}</button>
+          <button type="button" data-action="sheet" data-sheet="help" class="text-brand">${esc(t('footer.help'))}</button>
         </div>
       </footer>`;
     }
@@ -3938,7 +3940,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
         ${monogram(p, true)}
         <div class="stamp like">${esc(t('stamp.like'))}</div>
         <div class="stamp pass">${esc(t('stamp.pass'))}</div>
-        <div class="absolute left-4 top-4">${p.verified ? `<span class="inline-flex items-center gap-1 bg-white text-ink text-[11px] font-bold rounded-full px-2.5 py-1"><span class="w-3.5 h-3.5 text-[#0F766E]">${icon('check')}</span>${esc(t('verified'))}</span>` : ''}</div>
+        <div class="absolute left-4 top-4">${p.verified ? `<span class="inline-flex items-center gap-1 bg-white text-ink text-[11px] font-bold rounded-full px-2.5 py-1"><span class="w-3.5 h-3.5 text-brand">${icon('check')}</span>${esc(t('verified'))}</span>` : ''}</div>
         <div class="absolute right-4 top-4 bg-white/90 text-ink text-[11px] font-bold rounded-full px-2.5 py-1">${esc(distLabel(p.km))}</div>
         <div class="absolute inset-x-0 bottom-0 p-5 pt-24 text-white" style="background:linear-gradient(to top, rgba(15,23,42,.88), rgba(15,23,42,.15) 70%, transparent)">
           <h2 class="text-[28px] font-extrabold tracking-tight leading-none">${esc(p.name)}, ${p.age}</h2>
@@ -3960,7 +3962,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
             <span class="mt-1 block text-[12px] text-white/80">${esc(distLabel(p.km))}</span>
           </span>
         </button>
-        ${mode === 'new' ? `<button type="button" data-action="like-id" data-id="${p.id}" class="absolute bottom-3 right-3 z-[2] h-8 rounded-full px-3 text-[11px] font-bold ${state.decisions[p.id] === 'like' ? 'bg-white/80 text-slate-500' : 'grad text-white'}">${esc(state.decisions[p.id] === 'like' ? t('likes.liked') : t('likes.back'))}</button>` : `<span class="absolute right-3 top-3 z-[2] rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">${esc(t('likes.matches'))}</span>`}
+        ${mode === 'new' ? `<button type="button" data-action="like-id" data-id="${p.id}" class="absolute bottom-3 right-3 z-[2] h-8 rounded-full px-3 text-[11px] font-bold ${state.decisions[p.id] === 'like' ? 'bg-white/80 text-slate-500' : 'grad text-white'}">${esc(state.decisions[p.id] === 'like' ? t('likes.liked') : t('likes.back'))}</button>` : `<span class="absolute right-3 top-3 z-[2] rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-brand">${esc(t('likes.matches'))}</span>`}
       </article>`;
       return `<div class="px-4 pt-3">
         <h2 class="text-sm font-extrabold">${esc(t('likes.new'))}</h2>
@@ -4047,7 +4049,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       const gender = me.gender === 'm' ? c.man : c.woman;
       const row = (label, value) => `<div class="flex items-center justify-between gap-3 border-t border-white/70 py-2"><span class="text-[13px] text-mute">${esc(label)}</span><span class="text-right text-[14px] font-bold">${esc(value)}</span></div>`;
       return `<section class="card-lilac mt-4 rounded-3xl border border-line p-4 shadow-card">
-        <p class="font-extrabold text-[#0F766E]">${esc(c.registered)}</p>
+        <p class="font-extrabold text-brand">${esc(c.registered)}</p>
         ${row(c.name, me.name)}
         ${row(c.age, String(me.age))}
         ${row(c.place, me.place)}
@@ -4134,7 +4136,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
         <div class="profile-hero relative w-full overflow-hidden rounded-[28px] p-5 text-left text-white shadow-card">
           <button type="button" data-action="pick-avatar" class="relative block h-20 w-20 cursor-pointer overflow-hidden rounded-[22px] bg-white/15 ring-2 ring-white/70" aria-label="${esc(avatarCopy())}">
             ${face}
-            <span class="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-white text-[16px] font-extrabold leading-none text-[#0F766E]">+</span>
+            <span class="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-white text-[16px] font-extrabold leading-none text-brand">+</span>
           </button>
           <input id="avatar-file" type="file" accept="image/*" class="sr-only" tabindex="-1">
           <span class="relative mt-2 block text-[12px] font-semibold text-white/90">${esc(avatarCopy())}</span>
@@ -4147,7 +4149,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
         </div>
         ${accountCard()}
         <section class="card-rose mt-4 rounded-3xl border border-line p-4 shadow-card">
-          <div class="flex items-center gap-2 text-sm font-extrabold"><span class="w-4 h-4 text-[#0F766E]">${icon('shield')}</span>${esc(t('profile.safety'))}</div>
+          <div class="flex items-center gap-2 text-sm font-extrabold"><span class="w-4 h-4 text-brand">${icon('shield')}</span>${esc(t('profile.safety'))}</div>
           <div class="mt-3 flex items-start gap-3">
             <div class="min-w-0 flex-1">
               <p class="font-bold text-[15px]">${esc(t('profile.control'))}</p>
@@ -4158,13 +4160,13 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
           <div class="mt-4 pt-4 border-t border-line">
             <p class="font-bold text-[15px]">${esc(t('profile.verify'))}</p>
             <p class="text-[13px] text-slate-600 mt-1 leading-relaxed">${esc(t('profile.verifyDesc'))}</p>
-            <button type="button" data-action="sheet" data-sheet="verify" class="mt-2 text-[13px] font-bold text-[#0F766E]">${esc(t('profile.learn'))}</button>
+            <button type="button" data-action="sheet" data-sheet="verify" class="mt-2 text-[13px] font-bold text-brand">${esc(t('profile.learn'))}</button>
           </div>
         </section>
         <section class="card-sand mt-3 rounded-3xl border border-line p-4 shadow-card">
           <div class="flex items-center justify-between">
             <p class="font-extrabold flex items-center gap-2"><span class="w-4 h-4">${icon('crown')}</span>${esc(t('profile.premium'))}</p>
-            <button type="button" data-action="sheet" data-sheet="premium" class="text-[13px] font-bold text-[#0F766E]">${esc(state.premium ? t('profile.premiumOn') : t('profile.previewOn'))}</button>
+            <button type="button" data-action="sheet" data-sheet="premium" class="text-[13px] font-bold text-brand">${esc(state.premium ? t('profile.premiumOn') : t('profile.previewOn'))}</button>
           </div>
           <div class="mt-4 flex items-center justify-between">
             <div>
@@ -4294,7 +4296,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       return `<div class="relative h-72 overflow-hidden rounded-[28px]">${scene(p)}</div>
         <h3 class="mt-3 text-xl font-extrabold">${esc(p.name)}, ${p.age}</h3>
         <p class="text-sm text-slate-600 mt-1">${esc(job(p))} · ${esc(p.city)} · ${esc(distLabel(p.km))}</p>
-        ${p.verified ? `<p class="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-[#0F766E]"><span class="w-4 h-4">${icon('check')}</span>${esc(t('verified'))}</p>` : ''}
+        ${p.verified ? `<p class="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-brand"><span class="w-4 h-4">${icon('check')}</span>${esc(t('verified'))}</p>` : ''}
         <p class="mt-3 text-sm leading-relaxed">${esc(bio(p))}</p>
         <div class="mt-4 grid grid-cols-2 gap-2">
           <button type="button" data-action="pass-id" data-id="${p.id}" class="h-11 rounded-full border border-line font-bold">${esc(t('pass'))}</button>
@@ -4312,7 +4314,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     }
 
     function premiumBody() {
-      const items = ['premium.p1', 'premium.p2', 'premium.p3', 'premium.p4'].map((k) => `<li class="flex gap-2 text-sm"><span class="w-4 h-4 mt-0.5 text-[#0F766E] shrink-0">${icon('check')}</span>${esc(t(k))}</li>`).join('');
+      const items = ['premium.p1', 'premium.p2', 'premium.p3', 'premium.p4'].map((k) => `<li class="flex gap-2 text-sm"><span class="w-4 h-4 mt-0.5 text-brand shrink-0">${icon('check')}</span>${esc(t(k))}</li>`).join('');
       return `<p class="text-sm leading-relaxed text-slate-600">${esc(t('premium.lead'))}</p><ul class="mt-4 space-y-2">${items}</ul>
         <button type="button" data-action="premium" class="mt-5 w-full h-11 rounded-full grad text-white font-bold" ${state.premium ? 'disabled' : ''}>${esc(state.premium ? t('premium.done') : t('premium.cta'))}</button>`;
     }
@@ -4334,7 +4336,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       if (!state.drawer) return '';
       const items = LANGS.map((l) => `<button type="button" data-action="lang" data-lang="${l.id}" data-lang-item data-name="${esc(l.label + ' ' + (l.en || '') + ' ' + (l.zh || '') + ' ' + l.id)}" class="w-full h-12 px-3 rounded-2xl flex items-center justify-between ${state.lang === l.id ? 'bg-slate-50' : ''}" ${state.lang === l.id ? 'aria-current="true"' : ''}>
         <span class="font-semibold">${esc(l.label)}</span>
-        ${state.lang === l.id ? `<span class="w-4 h-4 text-[#0F766E]">${icon('check')}</span>` : ''}
+        ${state.lang === l.id ? `<span class="w-4 h-4 text-brand">${icon('check')}</span>` : ''}
       </button>`).join('');
       return `<div class="drawer-bg" data-action="close-drawer"><aside class="drawer open" role="dialog" aria-label="${esc(t('lang.title'))}">
         <div class="px-4 pt-8 pb-3 shrink-0">
