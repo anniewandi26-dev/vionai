@@ -408,27 +408,44 @@
     }
     #ad-gate { position: absolute; inset: 0; z-index: 300; }
     #ad-gate:empty { display: none; }
-    .ad-frame { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(165deg, #134E4A 0%, #0F766E 42%, #F59E0B 140%); }
-    .ad-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 16%; }
+    .ad-frame { position: absolute; inset: 0; overflow: hidden; background: #12080c; }
+    .ad-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%; z-index: 0; pointer-events: none;
+    }
     .ad-copy {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: #fff;
-      padding: 132px 20px max(24px, env(safe-area-inset-bottom));
-      background: linear-gradient(to top, rgba(15,23,42,.94) 16%, rgba(15,23,42,.42) 62%, transparent);
+      padding: 96px 22px max(28px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(8,6,12,.78) 0%, rgba(8,6,12,.28) 58%, transparent);
     }
-    .ad-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FBBF24; }
-    .ad-title { margin: 8px 0 0; font-size: 30px; font-weight: 800; line-height: 1.2; }
+    .ad-kicker {
+      margin: 0; font-size: 52px; font-weight: 800; letter-spacing: -.045em; line-height: .9;
+      text-transform: none; color: #fff;
+      text-shadow: 0 8px 28px rgba(0,0,0,.45);
+    }
+    .ad-kicker::after {
+      content: ""; display: block; width: 46px; height: 3px; margin-top: 12px; border-radius: 999px;
+      background: linear-gradient(90deg, #FF2D55, #FFD60A);
+    }
+    .ad-title {
+      margin: 12px 0 0; max-width: 14em; font-size: 18px; font-weight: 600; line-height: 1.35;
+      color: rgba(255,255,255,.94); text-shadow: 0 2px 14px rgba(0,0,0,.45);
+    }
     .ad-enter {
       position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
-      width: min(78%, 280px); height: 60px; border: 0; border-radius: 999px; cursor: pointer;
-      color: #fff; font-size: 18px; font-weight: 800; font-family: inherit; letter-spacing: .02em;
-      background: linear-gradient(135deg, #FF2D55 0%, #FF6A00 52%, #FFD60A 100%);
-      box-shadow: 0 12px 30px rgba(255, 45, 85, .5), 0 0 0 4px rgba(255,255,255,.92);
-      animation: adPulse 1.5s ease-in-out infinite;
+      width: min(72%, 260px); height: 56px; border-radius: 999px; cursor: pointer;
+      color: #fff; font-size: 18px; font-weight: 800; font-family: inherit; letter-spacing: .04em;
+      background: linear-gradient(135deg, rgba(255,45,85,.4), rgba(255,106,0,.34) 55%, rgba(255,214,10,.32));
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.66);
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      text-shadow: 0 1px 10px rgba(0,0,0,.4);
+      animation: adPulse 1.6s ease-in-out infinite;
     }
     .ad-enter:disabled { cursor: default; animation: none; }
     @keyframes adPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 12px 30px rgba(255, 45, 85, .5), 0 0 0 4px rgba(255,255,255,.92); }
-      50% { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 18px 40px rgba(255, 106, 0, .62), 0 0 0 7px rgba(255,255,255,.98); }
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+      50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 16px 36px rgba(255,45,85,.35); }
     }
     .quiz-bg {
       position: absolute; inset: 0; z-index: 80; pointer-events: auto;
@@ -4442,29 +4459,19 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       }
       if (adLocked) return;
       const pack = adPack();
-      const src = (typeof photoSrc === 'function' && (photoSrc('ruby') || photoSrc('paige'))) || '';
-      const stamp = (state.lang || 'en') + '|' + (src ? '1' : '0');
+      const stamp = state.lang || 'en';
       if (host.dataset.ready === stamp) return;
       host.dataset.ready = stamp;
       host.innerHTML = `<div class="ad-frame">
-        <img alt="" ${src ? 'src="' + esc(src) + '"' : ''}>
+        <video class="ad-video" src="ad-date.mp4" autoplay muted loop playsinline></video>
         <button type="button" id="ad-enter" data-action="ad-enter" class="ad-enter">${esc(pack.button)}</button>
         <div class="ad-copy">
           <p class="ad-kicker">Vionai</p>
           <p class="ad-title">${esc(pack.title)}</p>
         </div>
       </div>`;
-      if (!src) {
-        const img = host.querySelector('img');
-        const kick = () => {
-          if (entryPhase !== 'ad' || !img || img.getAttribute('src')) return;
-          const next = photoSrc('ruby') || photoSrc('paige') || '';
-          if (!next) { setTimeout(kick, 400); return; }
-          img.src = next;
-          host.dataset.ready = (state.lang || 'en') + '|1';
-        };
-        kick();
-      }
+      const vid = host.querySelector('video');
+      if (vid) vid.play().catch(() => {});
     }
 
     function startAdWait() {
