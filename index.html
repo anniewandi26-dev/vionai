@@ -385,19 +385,24 @@
     }
     .safari-card {
       position: relative; z-index: 1;
-      width: 100%; max-height: calc(100% - 8px); overflow-y: auto;
-      pointer-events: auto; background: #fff; color: #0F172A;
-      border-radius: 28px; padding: 20px 18px 16px;
-      box-shadow: 0 18px 50px rgba(15, 23, 42, .18);
+      width: min(78%, 280px); max-height: calc(100% - 24px); overflow-y: auto;
+      pointer-events: auto;
+      background: rgba(255,255,255,.58);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      color: #0F172A;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 22px; padding: 14px 14px 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, .22);
       animation: rise .28s cubic-bezier(.2,.8,.2,1);
     }
-    .safari-kicker { color: #0F766E; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
-    .safari-lead { margin-top: 10px; color: #0F172A; font-size: 16px; font-weight: 700; line-height: 1.45; }
-    .safari-note { margin-top: 10px; color: #475569; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .safari-kicker { color: #0F766E; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+    .safari-lead { margin-top: 6px; color: #0F172A; font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .safari-note { margin-top: 6px; color: #334155; font-size: 12px; font-weight: 500; line-height: 1.45; }
     .safari-open {
       display: flex; align-items: center; justify-content: center;
-      margin-top: 16px; width: 100%; height: 46px; border: 0; border-radius: 999px;
-      color: #fff; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer;
+      margin-top: 12px; width: 100%; height: 40px; border: 0; border-radius: 999px;
+      color: #fff; font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
       text-decoration: none;
       background: linear-gradient(90deg, #0F766E, #F59E0B);
     }
