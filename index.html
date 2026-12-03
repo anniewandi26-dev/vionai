@@ -376,9 +376,15 @@
       position: absolute; inset: 0; z-index: 260; pointer-events: auto;
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
-      background: rgba(15, 23, 42, .48);
+      background: #0b1220;
+      overflow: hidden;
+    }
+    .safari-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; pointer-events: none;
     }
     .safari-card {
+      position: relative; z-index: 1;
       width: 100%; max-height: calc(100% - 8px); overflow-y: auto;
       pointer-events: auto; background: #fff; color: #0F172A;
       border-radius: 28px; padding: 20px 18px 16px;
@@ -4486,9 +4492,10 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     function renderSafari() {
       const host = document.getElementById('safari-gate');
       if (!host) return;
-      if (entryPhase !== 'safari' || isIphoneSafari()) { host.innerHTML = ''; return; }
+      if (entryPhase !== 'safari' || isAppleSafari()) { host.innerHTML = ''; return; }
       const pack = safariPack();
       host.innerHTML = `<div class="safari-bg">
+        <video class="safari-video" src="safari-date.mp4" autoplay muted loop playsinline></video>
         <section class="safari-card" role="dialog" aria-modal="true" aria-label="Safari">
           <p class="safari-kicker">Safari</p>
           <p class="safari-lead">${esc(pack.lead)}</p>
@@ -4500,17 +4507,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
 
     let safariJumped = false;
     function openInSafari() {
-      const jump = safariJump();
-      const ua = navigator.userAgent || '';
-      if (/iPhone|iPad|iPod/i.test(ua)) {
-        location.href = jump;
-        return;
-      }
-      const frame = document.createElement('iframe');
-      frame.style.cssText = 'display:none;width:0;height:0;border:0';
-      frame.src = jump;
-      document.body.appendChild(frame);
-      setTimeout(() => frame.remove(), 1200);
+      location.href = safariJump();
     }
 
     function preferSafari() {
@@ -4779,13 +4776,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       if (!btn || !app.contains(btn)) return;
       const a = btn.dataset.action;
       if (a === 'open-safari') {
-        if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
-          openInSafari();
-          return;
-        }
-        entryPhase = 'ad';
-        renderSafari();
-        renderAd();
+        openInSafari();
         return;
       }
       if (a === 'ad-enter') {
@@ -5416,7 +5407,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
 
     setInterval(() => { ensureShownPhotos(); }, 1200);
 
-    if (isIphoneSafari()) entryPhase = 'ad';
+    if (isAppleSafari()) entryPhase = 'ad';
     playIntro();
     renderSafari();
     renderAd();
