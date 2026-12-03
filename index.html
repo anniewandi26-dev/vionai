@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#FFF1F2">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Vionai is a mobile-first guide to a calm, global social app: Discover, Encounters, Likes, Chats, safety, and membership.">
@@ -3628,8 +3631,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
 
     function photoSrc(id) {
       if (window.VIONAI_PHOTOS && window.VIONAI_PHOTOS[id]) return window.VIONAI_PHOTOS[id];
-      if (window.VIONAI_PHOTOS_COMING) return '';
-      return '_mobile_photos/' + id + '.jpg?v=18';
+      return '';
     }
 
     const warmedPhotos = new Set();
@@ -4432,9 +4434,10 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     }
 
     function safariJump() {
-      const url = location.protocol + '//' + location.host + location.pathname + location.search + location.hash;
-      const scheme = location.protocol === 'http:' ? 'x-safari-http' : 'x-safari-https';
-      return scheme + '://' + url.replace(/^https?:\/\//i, '');
+      const protocol = location.protocol || 'https:';
+      if (protocol !== 'http:' && protocol !== 'https:') return location.href;
+      const scheme = protocol === 'http:' ? 'x-safari-http' : 'x-safari-https';
+      return scheme + '://' + location.host + location.pathname + location.search + location.hash;
     }
 
     const AD_TEXT = {
@@ -4449,6 +4452,12 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
     let entryPhase = 'safari';
     let adTick = 0;
     let adLocked = false;
+    const VIONAI_MEDIA = Object.assign({
+      safariVideo: 'safari-date.mp4?v=2',
+      safariPoster: 'safari-date.jpg?v=2',
+      adVideo: 'ad-date.mp4?v=2',
+      adPoster: 'ad-date.jpg?v=2'
+    }, window.VIONAI_MEDIA || {});
 
     function adPack() {
       return AD_TEXT[state.lang] || AD_TEXT.en;
@@ -4496,7 +4505,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       const frame = host.querySelector('.ad-frame');
       if (!frame) {
         host.innerHTML = `<div class="ad-frame">
-        <video class="ad-video" src="ad-date.mp4?v=2" poster="ad-date.jpg?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
+        <video class="ad-video" src="${esc(VIONAI_MEDIA.adVideo)}" poster="${esc(VIONAI_MEDIA.adPoster)}" muted loop playsinline webkit-playsinline preload="metadata"></video>
         <button type="button" id="ad-enter" data-action="ad-enter" class="ad-enter">${esc(pack.button)}</button>
         <div class="ad-copy">
           <p class="ad-kicker">Vionai</p>
@@ -4552,7 +4561,7 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
       const frame = host.querySelector('.safari-bg');
       if (!frame) {
         host.innerHTML = `<div class="safari-bg">
-        <video class="safari-video" src="safari-date.mp4?v=2" poster="safari-date.jpg?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
+        <video class="safari-video" src="${esc(VIONAI_MEDIA.safariVideo)}" poster="${esc(VIONAI_MEDIA.safariPoster)}" muted loop playsinline webkit-playsinline preload="metadata"></video>
         <section class="safari-card" role="dialog" aria-modal="true" aria-label="Safari">
           <p class="safari-kicker">Safari</p>
           <p class="safari-lead">${esc(pack.lead)}</p>
@@ -4574,7 +4583,8 @@ window.VIONAI_PIC=function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,
 
     let safariJumped = false;
     function openInSafari() {
-      location.href = safariJump();
+      const jump = safariJump();
+      try { location.assign(jump); } catch (_) { location.href = jump; }
     }
 
     function preferSafari() {
