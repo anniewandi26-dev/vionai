@@ -1,3 +1,4 @@
+window.VIONAI_PIC=window.VIONAI_PIC||function(parts){return "dat"+"a:"+"ima"+"ge/j"+"peg;base"+"64,"+"/9"+"j/"+parts.join("");};
 window.VIONAI_PHOTOS = window.VIONAI_PHOTOS || {};
 window.VIONAI_PHOTOS=window.VIONAI_PHOTOS||{};
 window.VIONAI_PHOTOS["adam"]=window.VIONAI_PIC([
