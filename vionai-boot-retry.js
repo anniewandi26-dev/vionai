@@ -1,7 +1,7 @@
 (function () {
   if (window.__VIONAI_BOOT_RETRY__) return;
   window.__VIONAI_BOOT_RETRY__ = 1;
-  window.VIONAI_BUILD = '20261209-0150';
+  window.VIONAI_BUILD = '20261209-0155';
 
   function alive() {
     return typeof window.paint === 'function' || typeof window.renderAd === 'function';
@@ -10,9 +10,7 @@
   function hideBoot() {
     try { if (window.__vionaiHideBoot) window.__vionaiHideBoot(); } catch (e) {}
     var b = document.getElementById('vionai-boot');
-    if (b) {
-      try { b.style.display = 'none'; b.remove(); } catch (e) {}
-    }
+    if (b) { try { b.style.display = 'none'; b.remove(); } catch (e) {} }
   }
 
   function bad(text, status) {
@@ -22,76 +20,55 @@
     return head.indexOf('<html') >= 0 || head.indexOf('too many requests') >= 0 || head.indexOf('not found') >= 0;
   }
 
-  function findMainUrl() {
-    var nodes = document.getElementsByTagName('script');
-    for (var i = 0; i < nodes.length; i++) {
-      var s = nodes[i].src || '';
-      if (/script-5\.js(\?|$)/.test(s)) return s.split('?')[0];
-    }
-    return (location.origin || '') + '/script-5.js';
-  }
-
-  function loadOne(url, attempt) {
-    return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 'vionai_retry=' + attempt + '&t=' + Date.now(), {
-      cache: 'no-store'
-    }).then(function (r) {
-      return r.text().then(function (text) {
-        return { status: r.status, text: text };
-      });
-    });
+  function urls() {
+    return [
+      'https://cdn.jsdelivr.net/gh/anniewandi26-dev/vionai@main/vionai-main.js?v=20261209c',
+      (location.origin || '') + '/script-5.js'
+    ];
   }
 
   function loadMain(attempt) {
-    if (alive()) {
+    if (alive()) { hideBoot(); return; }
+    if (attempt > 24) {
       hideBoot();
-      return;
-    }
-    if (attempt > 20) {
       try {
-        hideBoot();
         var el = document.createElement('div');
         el.id = 'vionai-boot';
-        el.style.cssText = 'position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#FFF1F2;padding:24px;text-align:center;font-family:sans-serif;color:#1C1917';
-        el.innerHTML = '<strong style="font-size:28px;display:block;margin-bottom:8px">Vionai</strong><span style="color:#BE123C;line-height:1.5">脚本被主机限流。请等待 20 秒后刷新，或换无网络重试。</span>';
+        el.style.cssText = 'position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#FFF1F2;padding:24px;text-align:center;font-family:sans-serif';
+        el.innerHTML = '<strong style="font-size:28px;display:block;margin-bottom:8px">Vionai</strong><span style="color:#BE123C">页面脚本加载失败，请等待 20 秒后刷新。</span>';
         document.body.appendChild(el);
       } catch (e) {}
       return;
     }
-
-    var base = findMainUrl();
-    loadOne(base, attempt).then(function (res) {
+    var list = urls();
+    var url = list[(attempt - 1) % list.length];
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now() + '&a=' + attempt;
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      return r.text().then(function (text) { return { status: r.status, text: text }; });
+    }).then(function (res) {
       if (bad(res.text, res.status)) {
-        setTimeout(function () { loadMain(attempt + 1); }, 600 + attempt * 400);
+        setTimeout(function () { loadMain(attempt + 1); }, 500 + attempt * 300);
         return;
       }
       try {
         (0, eval)(res.text);
         hideBoot();
-        if (!alive()) setTimeout(function () { loadMain(attempt + 1); }, 800);
+        if (!alive()) setTimeout(function () { loadMain(attempt + 1); }, 700);
       } catch (e) {
-        setTimeout(function () { loadMain(attempt + 1); }, 800 + attempt * 250);
+        setTimeout(function () { loadMain(attempt + 1); }, 700 + attempt * 200);
       }
     }).catch(function () {
-      setTimeout(function () { loadMain(attempt + 1); }, 900 + attempt * 350);
+      setTimeout(function () { loadMain(attempt + 1); }, 800 + attempt * 250);
     });
   }
 
-  function kick() {
-    if (alive()) hideBoot();
-    else loadMain(1);
-  }
-
+  function kick() { if (alive()) hideBoot(); else loadMain(1); }
   function start() {
-    // Wait for host's packed scripts to finish racing / failing first.
-    setTimeout(kick, 800);
-    setTimeout(kick, 2000);
-    setTimeout(kick, 4500);
-    setTimeout(kick, 8000);
+    setTimeout(kick, 300);
+    setTimeout(kick, 1200);
+    setTimeout(kick, 3000);
+    setTimeout(kick, 6000);
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
